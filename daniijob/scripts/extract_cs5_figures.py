@@ -322,15 +322,15 @@ def inject_figures_into_html(manifest: list[dict]) -> None:
     html = HTML_PATH.read_text(encoding="utf-8")
 
     html = re.sub(
-        r'\s*<div class="fig-section"[^>]*>.*?</div>\s*(?=</div>\s*<div class="(?:block-|viz|fig-section))?',
+        r'\s*<div class="fig-section"[^>]*>.*?</div>\s*',
         "\n",
         html,
         flags=re.DOTALL,
     )
-    # 이전 추출이 남긴 고아 </div> 제거
+    # 이전 추출이 남긴 고아 </div> 제거 (block-def 직후)
     html = re.sub(
-        r'(</div>\s*)\n</div>\s*(?=\s*<div class="fig-section")',
-        r"\1",
+        r'(</div>\s*)\n(?:</div>\s*\n){1,5}(?=\s*<div class="(?:block-analogy|viz|block-lab|fig-section))',
+        r"\1\n        ",
         html,
     )
 
@@ -344,15 +344,16 @@ def inject_figures_into_html(manifest: list[dict]) -> None:
         gallery = "\n".join(_fig_html(e) for e in entries)
         if len(entries) > 1:
             block = (
-                f'<div class="fig-section" data-section="{sec}">\n'
-                f'<p class="fig-section-label">📚 교과서·수업 자료 그림</p>\n'
-                f'<div class="fig-gallery">\n{gallery}\n</div>\n</div>'
+                f'        <div class="fig-section" data-section="{sec}">\n'
+                f'          <p class="fig-section-label">📚 교과서·수업 자료 그림</p>\n'
+                f'          <div class="fig-gallery">\n{gallery}\n          </div>\n'
+                f"        </div>"
             )
         else:
             block = (
-                f'<div class="fig-section" data-section="{sec}">\n'
-                f'<p class="fig-section-label">📚 교과서·수업 자료 그림</p>\n'
-                f"{gallery}\n</div>"
+                f'        <div class="fig-section" data-section="{sec}">\n'
+                f'          <p class="fig-section-label">📚 교과서·수업 자료 그림</p>\n'
+                f"          {gallery}\n        </div>"
             )
 
         pattern = (
