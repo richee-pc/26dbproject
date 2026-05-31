@@ -2301,9 +2301,36 @@
     });
   }
 
+  var CS5_ASSET_CDN = 'https://cdn.jsdelivr.net/gh/richee-pc/26dbproject@main/daniijob/assets/';
+
+  function resolveCs5Asset(path) {
+    if (!path || /^(https?:|data:)/i.test(path)) return path;
+    var h = location.hostname;
+    var pr = location.protocol;
+    if (pr === 'about:' || pr === 'blob:' || h.indexOf('streamlit') !== -1) {
+      return CS5_ASSET_CDN + path.replace(/^\//, '');
+    }
+    return path;
+  }
+
+  function applyCs5FigPaths() {
+    document.querySelectorAll('.textbook-fig img').forEach(function (img) {
+      var orig = img.getAttribute('src');
+      if (!orig || /^data:/i.test(orig)) return;
+      var fixed = resolveCs5Asset(orig);
+      if (fixed !== orig) img.setAttribute('src', fixed);
+      img.addEventListener('error', function () {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        if (!/^https?:/i.test(orig)) img.src = CS5_ASSET_CDN + orig.replace(/^\//, '');
+      }, { once: true });
+    });
+  }
+
   function initTextbookFigs() {
+    applyCs5FigPaths();
     initFigZoom();
-    fetch('images/cs5/manifest.json')
+    fetch(resolveCs5Asset('images/cs5/manifest.json'))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !data.length) return;

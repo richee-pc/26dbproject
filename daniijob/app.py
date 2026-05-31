@@ -54,6 +54,11 @@ RESIZE_JS = """
 _SUBMIT_RE = re.compile(
     r"var GOOGLE_SUBMIT_URL\s*=\s*'(https://script\.google\.com/macros/s/[^']+)'"
 )
+_CS5_IMG_SRC = re.compile(r'src="images/cs5/([^"]+)"')
+_CS5_CDN = (
+    "https://cdn.jsdelivr.net/gh/richee-pc/26dbproject@main/"
+    "daniijob/assets/images/cs5/"
+)
 
 
 def _get_submit_url() -> str:
@@ -66,12 +71,34 @@ def _get_submit_url() -> str:
     return os.environ.get("GOOGLE_SUBMIT_URL", "").strip() or DEFAULT_GOOGLE_SUBMIT_URL
 
 
+def _embed_cs5_images(html: str) -> str:
+    """Streamlit iframe에서는 상대 경로 이미지가 깨지므로 data URL 또는 CDN으로 치환."""
+    import base64
+
+    cs5_dir = ASSETS / "images" / "cs5"
+    if not cs5_dir.is_dir():
+        return html
+
+    def repl(match: re.Match[str]) -> str:
+        name = Path(match.group(1)).name
+        path = cs5_dir / name
+        if path.is_file():
+            b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+            return f'src="data:image/png;base64,{b64}"'
+        return f'src="{_CS5_CDN}{name}"'
+
+    return _CS5_IMG_SRC.sub(repl, html)
+
+
 def _prepare_html(filename: str) -> str:
     html_path = ASSETS / filename
     if not html_path.is_file():
         raise FileNotFoundError(f"{filename}을 찾을 수 없습니다.")
 
     html = html_path.read_text(encoding="utf-8")
+
+    if filename == "cs_5.html":
+        html = _embed_cs5_images(html)
 
     url = _get_submit_url()
     if "PASTE_WEB_APP_URL_HERE" in html:
