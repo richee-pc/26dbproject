@@ -772,6 +772,86 @@
       color: var(--warn-text);
       margin: 1rem 0;
     }
+    .session-plan {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .session-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      border-left: 5px solid var(--primary);
+    }
+    .session-card.ch2 { border-left-color: #3b82f6; }
+    .session-card.ch3 { border-left-color: #8b5cf6; }
+    .session-card h4 { font-size: 0.95rem; color: var(--primary-dark); margin-bottom: 0.35rem; }
+    .session-card .session-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .session-card ul { padding-left: 1.1rem; font-size: 0.88rem; color: var(--text-muted); }
+    .session-card li { margin-bottom: 0.25rem; }
+    .teacher-note {
+      background: #fef3c7;
+      border: 2px dashed #fbbf24;
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-size: 0.86rem;
+      color: var(--warn-text);
+      margin: 1rem 0;
+    }
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    .match-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+    }
+    .match-btn.ok { background: #dcfce7; border-color: #22c55e; }
+    .match-btn.bad { background: #fee2e2; border-color: #ef4444; }
+    .match-btn:disabled { opacity: 0.85; cursor: default; }
+    .hs-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.75rem 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .hs-step {
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--text-muted);
+    }
+    .hs-step.on { background: var(--accent); color: #fff; }
+    .hs-step.done { background: var(--success); color: #fff; }
+    .timeline-order {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    .timeline-chip {
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .timeline-chip.correct { background: #dcfce7; border-color: #22c55e; }
+    .timeline-chip.wrong { background: #fee2e2; }
     @media (max-width: 600px) {
       nav.main-nav a { font-size: 0.72rem; padding: 0.3rem 0.5rem; }
       .flip-grid { grid-template-columns: repeat(2, 1fr); }
@@ -785,7 +865,7 @@
   <div class="hero-content">
     <span class="hero-badge" style="display:inline-flex;align-items:center;gap:0.4rem">🏫 조대부고 2학년 · 컴퓨터 구조 5단원 · <span style="background:#ec4899;color:#fff;padding:0.1rem 0.5rem;border-radius:12px;font-size:0.7rem;letter-spacing:1px">ptp 💜</span></span>
     <h1>I/O 탐험대<br>컴퓨터 구조 5단원 — 입출력 장치</h1>
-    <p class="hero-lead">CPU와 세상을 잇는 입출력! 쉬운 말과 비유로 배워요.</p>
+    <p class="hero-lead">3차시(약 135분)로 나눠 배우는 입출력 탐험 — 교과 PDF·실습·퀴즈가 한곳에!</p>
     <div class="hero-story">
       <p><strong>🎮 키보드를 눌렀는데 반응이 없을 때</strong></p>
       <p>게임 중 키를 눌러도 캐릭터가 안 움직인다면? CPU는 아주 바쁜데 <strong>입력 장치</strong>와 <strong>출력 장치</strong> 사이에서 데이터가 막혔을 수 있어요.</p>
@@ -833,6 +913,7 @@
 <nav class="main-nav" aria-label="단원 목차">
   <ul>
     <li><a href="#s0" data-panel="s0">지도</a></li>
+    <li><a href="#ses2" data-panel="ses2">2차시</a></li>
     <li><a href="#s1" data-panel="s1">§1 입출력</a></li>
     <li><a href="#s2" data-panel="s2">§2 컨트롤러</a></li>
     <li><a href="#s3" data-panel="s3">§3 폴링</a></li>
@@ -853,8 +934,8 @@
   <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="body-s0">
     <div class="accordion-head">
       <span class="section-label">START</span>
-      <h2>오늘의 탐험 지도</h2>
-      <p class="accordion-teaser">5단원에서 만날 6개 거점</p>
+      <h2>오늘의 탐험 지도 — 3차시 운영</h2>
+      <p class="accordion-teaser">1·2·3차시 흐름 · 6개 거점 · 실습 연구소</p>
     </div>
     <span class="accordion-icon" aria-hidden="true">▼</span>
   </button>
@@ -862,20 +943,50 @@
     <div class="accordion-body-inner">
       <div class="container">
         <div class="block-def">
-          <h3>🗺️ 이번 단원에서 배울 것</h3>
+          <h3>🗺️ 3차시 수업 운영표 (총 약 135분)</h3>
+          <div class="session-plan">
+            <div class="session-card">
+              <h4>1차시 (45분) — 장치와 통역사</h4>
+              <p class="session-meta">§1 입출력 장치 · §2 장치 컨트롤러 · 실습 ①③</p>
+              <ul>
+                <li>입력·출력·양방향 장치 분류 (키보드, OMR, RFID, 모니터, 3D 프린터 등)</li>
+                <li>입출력 모듈·3개 레지스터·버퍼링</li>
+                <li>과제: §1 소감 · 장치 분류 실습 6개 이상</li>
+              </ul>
+            </div>
+            <div class="session-card ch2">
+              <h4>2차시 (45분) — CPU가 어떻게 기다릴까?</h4>
+              <p class="session-meta">「2차시」복습 → §3 폴링 · §4 인터럽트 · §5 DMA · 실습 ①②</p>
+              <ul>
+                <li>폴링 vs 인터럽트 vs DMA 비교 (교과 Ⅴ-03, ch10)</li>
+                <li>인터럽트 우선순위: 다수선·소프트웨어 폴·데이지체인</li>
+                <li>과제: §4 소감 · I/O 방식 비교·버스 경합 실습</li>
+              </ul>
+            </div>
+            <div class="session-card ch3">
+              <h4>3차시 (45분) — 복도와 연결</h4>
+              <p class="session-meta">§6 버스·인터페이스·전송 · 종합 복습 · 제출</p>
+              <ul>
+                <li>데이터·주소·제어 버스, 메모리 매핑 vs 독립 I/O</li>
+                <li>USB·HDMI 등 인터페이스, 직렬/병렬, 스트로브·핸드셰이킹</li>
+                <li>과제: 종합 퀴즈 · 실습 소감 · 선생님께 제출</li>
+              </ul>
+            </div>
+          </div>
           <table class="simple">
-            <thead><tr><th>순서</th><th>주제</th><th>핵심</th></tr></thead>
+            <thead><tr><th>§</th><th>주제</th><th>핵심 한 줄</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>입출력 장치</td><td>입력·출력·양방향</td></tr>
-              <tr><td>2</td><td>장치 컨트롤러</td><td>CPU와 장치 사이 통역사</td></tr>
-              <tr><td>3</td><td>폴링</td><td>CPU가 계속 확인 (낭비↑)</td></tr>
-              <tr><td>4</td><td>인터럽트 ★</td><td>장치가 CPU를 깨움</td></tr>
-              <tr><td>5</td><td>DMA</td><td>조교(DMA)가 직접 옮김</td></tr>
-              <tr><td>6</td><td>버스·I/O 주소</td><td>데이터·주소·제어 통로</td></tr>
+              <tr><td>§1</td><td>입출력 장치</td><td>외부↔컴퓨터 다리 (입·출·양방향)</td></tr>
+              <tr><td>§2</td><td>장치 컨트롤러</td><td>데이터·상태·제어 레지스터</td></tr>
+              <tr><td>§3</td><td>폴링</td><td>CPU가 계속 “됐어?” 확인</td></tr>
+              <tr><td>§4</td><td>인터럽트 ★</td><td>장치가 CPU를 깨움 → ISR</td></tr>
+              <tr><td>§5</td><td>DMA</td><td>조교가 주기억↔장치 직접 전송</td></tr>
+              <tr><td>§6</td><td>버스·전송</td><td>복도(버스)·인터페이스·핸드셰이킹</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="fig-callout" id="figCallout">📚 <strong>교과서·수업 PDF</strong>에서 핵심 도판 <strong>27장</strong>을 뽑아 각 섹션에 넣었어요. 그림을 눌러 크게 보며 교과서와 함께 보세요.</div>
+        <div class="teacher-note">👩‍🏫 <strong>수업 팁</strong> — 1차시 끝에 §1 소감 확인, 2차시 시작 시 「2차시」패널에서 1차시 복습 퀴즈 2문항 후 §3으로 이동. 3차시는 §6 실습(핸드셰이킹·인터페이스) 후 「종합 복습」→「실습 연구소」→「제출」 순서를 권장합니다.</div>
+        <div class="fig-callout" id="figCallout">📚 <strong>컴구_5단원 PDF</strong>에서 핵심 도판 <strong>25장</strong>을 뽑아 각 §에 넣었어요. 그림을 눌러 크게 보며 교과서와 함께 보세요.</div>
         <div class="viz">
           <div class="viz-title">컨셉: 사용자 ↔ 입출력 ↔ CPU·주기억</div>
           <div class="flow-io">
@@ -928,11 +1039,13 @@
           <h3>📖 개념의 정의</h3>
           <p><strong>입출력(I/O) 장치</strong>는 컴퓨터와 <strong>외부 세계</strong> 사이에서 데이터를 주고받는 장치예요.</p>
           <ul class="content-list">
-            <li><strong>입력 장치</strong>: 외부 → 컴퓨터 (키보드, 마우스, 스캐너, 마이크…)</li>
-            <li><strong>출력 장치</strong>: 컴퓨터 → 외부 (모니터, 프린터, 스피커…)</li>
-            <li><strong>양방향</strong>: 입·출력 모두 (터치스크린, 네트워크 카드…)</li>
+            <li><strong>입력 장치</strong>: 외부 → 컴퓨터 — 키보드·마우스·스캐너·마이크·<strong>OMR</strong>(답안 읽기)·<strong>RFID</strong>·<strong>바이오메트릭</strong>(지문·얼굴) 등</li>
+            <li><strong>출력 장치</strong>: 컴퓨터 → 외부 — <strong>LCD/LED 모니터</strong>·잉크젯/레이저 <strong>프린터</strong>·<strong>3D 프린터</strong>(적층·절삭)·스피커 등</li>
+            <li><strong>양방향</strong>: 입·출력 모두 — 터치스크린, NIC(네트워크), 모뎀 등</li>
+            <li><strong>HCI</strong>(Human-Computer Interaction): 사람이 쓰기 편하게 설계된 입출력 환경 (음성·제스처·VR 등)</li>
           </ul>
-        </div>        <div class="fig-section" data-section="s1">
+        </div>
+        <div class="fig-section" data-section="s1">
           <p class="fig-section-label">📚 교과서·수업 자료 그림</p>
           <div class="fig-gallery">
             <figure class="textbook-fig" data-fig-id="fig_01"><img src="images/cs5/fig_01.png" alt="Ⅴ-02. 출력 장치 · p.5" loading="lazy"><figcaption>Ⅴ-02. 출력 장치 · p.5</figcaption></figure>
@@ -941,7 +1054,8 @@
             <figure class="textbook-fig" data-fig-id="fig_04"><img src="images/cs5/fig_04.png" alt="크게적층형과절삭형으로나눔." loading="lazy"><figcaption>크게적층형과절삭형으로나눔.</figcaption></figure>
             <figure class="textbook-fig" data-fig-id="fig_05"><img src="images/cs5/fig_05.png" alt="HCI" loading="lazy"><figcaption>HCI</figcaption></figure>
           </div>
-        </div><div class="block-analogy">
+        </div>
+        <div class="block-analogy">
           <h3>🧠 쉬운 비유 — 조용한 천재 vs 소통하는 천재</h3>
           <p>CPU는 <strong>조용한 천재</strong>—혼자 계산은 잘하지만 밖과 대화는 못 해요. <strong>입출력 장치</strong>는 <strong>소통하는 천재</strong>—사람의 말(입력)을 듣고, 결과(출력)를 보여 줘요. 둘이 합쳐져야 비로소 쓸모 있는 컴퓨터!</p>
         </div>
@@ -975,6 +1089,13 @@
           <div class="device-card"><span class="icon">🔊</span>스피커<span class="tag out">출력</span></div>
         </div>
         <div class="one-line">입력은 ‘듣기’, 출력은 ‘말하기’—CPU는 그 사이에서 생각합니다.</div>
+        <div class="block-lab">
+          <h3>🧪 §1 미니 실습 — 상황에 맞는 장치 고르기</h3>
+          <p class="lab-desc">아래 작업에 가장 알맞은 장치를 눌러 보세요. 4개 이상 맞히면 완료!</p>
+          <p id="taskMatchPrompt" style="font-size:0.88rem;font-weight:700;color:var(--primary-dark)">시험 답안지를 자동으로 읽어야 한다 → ?</p>
+          <div class="match-grid" id="taskMatchBtns"></div>
+          <p id="taskMatchStat" style="font-size:0.82rem;color:var(--text-muted)">0 / 5 완료</p>
+        </div>
         <div class="checkpoint-box" data-checkpoint="cp_s1">
           <h4>✋ 선생님 확인용 — §1 소감 (20자 이상)</h4>
           <textarea id="cp_s1" placeholder="예: 스피커는 출력 장치이고, 키보드는 입력 장치라는 걸 이해했어요."></textarea>
@@ -1015,10 +1136,12 @@
           <p><strong>장치 컨트롤러(Device Controller)</strong>는 CPU·주기억과 입출력 장치 사이에서 <strong>신호를 변환·조절</strong>하는 작은 컴퓨터(칩)예요.</p>
           <ul class="content-list">
             <li>장치마다 속도·형식이 달라 CPU가 직접 다루기 어려움</li>
-            <li>컨트롤러가 <strong>버퍼·오류 검사·데이터 변환</strong> 담당</li>
-            <li>CPU는 컨트롤러에 <strong>명령</strong>만 보내고 결과를 받음</li>
+            <li><strong>입출력 모듈(I/O Module)</strong> = 컨트롤러 + 장치 인터페이스 + 버퍼</li>
+            <li><strong>버퍼링</strong>: 빠른 CPU와 느린 장치 속도 차이를 완충 (데이터를 잠시 모아 둠)</li>
+            <li>CPU는 컨트롤러의 <strong>레지스터</strong>만 읽고 쓰며 명령·상태를 주고받음</li>
           </ul>
-        </div>        <div class="fig-section" data-section="s2">
+        </div>
+        <div class="fig-section" data-section="s2">
           <p class="fig-section-label">📚 교과서·수업 자료 그림</p>
           <div class="fig-gallery">
             <figure class="textbook-fig" data-fig-id="fig_06"><img src="images/cs5/fig_06.png" alt="Ⅴ-04. 인터페이스 · p.6" loading="lazy"><figcaption>Ⅴ-04. 인터페이스 · p.6</figcaption></figure>
@@ -1027,7 +1150,8 @@
             <figure class="textbook-fig" data-fig-id="fig_09"><img src="images/cs5/fig_09.png" alt="입출력모듈의연결" loading="lazy"><figcaption>입출력모듈의연결</figcaption></figure>
             <figure class="textbook-fig" data-fig-id="fig_10"><img src="images/cs5/fig_10.png" alt="입출력모듈의연결" loading="lazy"><figcaption>입출력모듈의연결</figcaption></figure>
           </div>
-        </div><div class="block-analogy">
+        </div>
+        <div class="block-analogy">
           <h3>🌍 쉬운 비유 — 유엔 통역사</h3>
           <p>CPU(한국어)와 프린터(프린터어)는 말이 통하지 않아요. <strong>장치 컨트롤러</strong>는 <strong>유엔 통역사</strong>—CPU의 명령을 장치가 이해하는 신호로 바꾸고, 장치 상태를 CPU에게 알려 줘요.</p>
         </div>
@@ -1056,6 +1180,17 @@
           </tbody>
         </table>
         <div class="one-line">컨트롤러 = CPU와 장치 사이의 ‘통역사 + 비서’.</div>
+        <div class="block-lab">
+          <h3>🧪 §2 미니 실습 — 레지스터 역할 맞추기</h3>
+          <p class="lab-desc">설명을 읽고 맞는 레지스터를 클릭하세요.</p>
+          <p id="regMatchQ" style="font-size:0.88rem;font-weight:700;margin:0.5rem 0">「장치가 바쁜지·준비됐는지」를 알려 주는 곳은?</p>
+          <div class="match-grid">
+            <button type="button" class="match-btn" onclick="regMatchPick('data')">데이터 레지스터</button>
+            <button type="button" class="match-btn" onclick="regMatchPick('status')">상태 레지스터</button>
+            <button type="button" class="match-btn" onclick="regMatchPick('control')">제어 레지스터</button>
+          </div>
+          <p id="regMatchStat" style="font-size:0.82rem;color:var(--text-muted)">0 / 3 정답</p>
+        </div>
         <details class="advanced">
           <summary>✋ (선택) §2 소감 — 건너뛰어도 제출 가능</summary>
           <div class="checkpoint-box" style="margin-top:0.75rem;border-style:dashed">
@@ -1074,6 +1209,64 @@
             <p class="quiz-feedback"></p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2차시 진입 -->
+<section id="ses2" class="accordion-panel alt">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-ses2">
+    <div class="accordion-head">
+      <span class="section-label">2차시</span>
+      <h2>2차시 — 1차시 복습 &amp; I/O 제어로 이동</h2>
+      <p class="accordion-teaser">장치·컨트롤러 복습 후 §3~§5 예고</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-ses2">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="block-def">
+          <h3>📌 1차시 핵심 정리</h3>
+          <ul class="content-list">
+            <li>입력·출력·양방향 장치를 구분할 수 있다.</li>
+            <li>장치 컨트롤러는 CPU와 장치 사이에서 신호를 변환한다.</li>
+            <li>데이터·상태·제어 레지스터 역할을 설명할 수 있다.</li>
+          </ul>
+        </div>
+        <div class="block-quiz" data-quiz-group="ses2">
+          <h3>✅ 2차시 시작 퀴즈 (1차시 복습)</h3>
+          <div class="quiz-item" data-answer="1">
+            <p>Q. RFID 카드 리더는 주로 어떤 장치?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">출력</button>
+              <button type="button" class="quiz-opt" data-val="1">입력</button>
+              <button type="button" class="quiz-opt" data-val="2">주기억</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+          <div class="quiz-item" data-answer="0">
+            <p>Q. CPU가 프린터에 「인쇄 시작」 명령을 넣는 레지스터?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">제어 레지스터</button>
+              <button type="button" class="quiz-opt" data-val="1">상태 레지스터</button>
+              <button type="button" class="quiz-opt" data-val="2">캐시</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+        </div>
+        <div class="block-lab">
+          <h3>🧪 2차시 예고 — I/O 방식 진화 순서</h3>
+          <p class="lab-desc">CPU 낭비가 줄어드는 순서대로 칩을 <strong>차례대로</strong> 눌러 보세요.</p>
+          <div class="timeline-order" id="ioTimelineChips">
+            <button type="button" class="timeline-chip" data-order="poll" onclick="ioTimelinePick('poll')">폴링</button>
+            <button type="button" class="timeline-chip" data-order="intr" onclick="ioTimelinePick('intr')">인터럽트</button>
+            <button type="button" class="timeline-chip" data-order="dma" onclick="ioTimelinePick('dma')">DMA</button>
+          </div>
+          <p id="ioTimelineMsg" style="font-size:0.85rem;font-weight:600;color:var(--primary-dark)"></p>
+        </div>
+        <div class="one-line">2차시부터는 「CPU가 얼마나 기다리느냐」— 폴링 → 인터럽트 → DMA 순으로 배웁니다.</div>
       </div>
     </div>
   </div>
@@ -1098,8 +1291,10 @@
           <ul class="content-list">
             <li>장치가 느리면 CPU는 <strong>기다리며 낭비</strong> (busy waiting)</li>
             <li>구현은 단순하지만 CPU 사용률 ↓</li>
+            <li><strong>프로그램 입출력 절차</strong>: 상태 확인 → 준비되면 데이터 레지스터로 읽기/쓰기 반복</li>
           </ul>
-        </div>        <div class="fig-section" data-section="s3">
+        </div>
+        <div class="fig-section" data-section="s3">
           <p class="fig-section-label">📚 교과서·수업 자료 그림</p>
           <div class="fig-gallery">
             <figure class="textbook-fig" data-fig-id="fig_11"><img src="images/cs5/fig_11.png" alt="CPU가직접입출력장치를제어하는방식" loading="lazy"><figcaption>CPU가직접입출력장치를제어하는방식</figcaption></figure>
@@ -1108,7 +1303,8 @@
             <figure class="textbook-fig" data-fig-id="fig_14"><img src="images/cs5/fig_14.png" alt="CPU가직접입출력장치를제어하는방식" loading="lazy"><figcaption>CPU가직접입출력장치를제어하는방식</figcaption></figure>
             <figure class="textbook-fig" data-fig-id="fig_15"><img src="images/cs5/fig_15.png" alt="프로그램에의한제어방법" loading="lazy"><figcaption>프로그램에의한제어방법</figcaption></figure>
           </div>
-        </div><div class="block-analogy">
+        </div>
+        <div class="block-analogy">
           <h3>📦 쉬운 비유 — 택배 문 앞 노크</h3>
           <p>택배를 기다리며 <strong>1분마다 문을 두드리는</strong> 것과 같아요. “왔어?” “아직…” — CPU가 다른 일을 못 하고 <strong>계속 확인만</strong> 해요.</p>
         </div>
@@ -1158,14 +1354,17 @@
             <li>CPU는 평소 다른 프로그램 실행 → 효율 ↑</li>
             <li>인터럽트 발생 시 <strong>ISR(인터럽트 서비스 루틴)</strong> 실행</li>
             <li>처리 후 원래 작업으로 <strong>복귀</strong></li>
+            <li><strong>우선순위 처리</strong>: 다수 인터럽트선(하드웨어 우선순위) · 소프트웨어 폴(순서대로 확인) · 데이지체인(우선순위 순으로 연결)</li>
           </ul>
-        </div>        <div class="fig-section" data-section="s4">
+        </div>
+        <div class="fig-section" data-section="s4">
           <p class="fig-section-label">📚 교과서·수업 자료 그림</p>
           <div class="fig-gallery">
             <figure class="textbook-fig" data-fig-id="fig_16"><img src="images/cs5/fig_16.png" alt="프로그램입출력방식과인터럽트구동입출력방식이있음." loading="lazy"><figcaption>프로그램입출력방식과인터럽트구동입출력방식이있음.</figcaption></figure>
             <figure class="textbook-fig" data-fig-id="fig_17"><img src="images/cs5/fig_17.png" alt="다수인터럽트선방식: CPU가우선순위가높은인터럽트선을선택하면된다." loading="lazy"><figcaption>다수인터럽트선방식: CPU가우선순위가높은인터럽트선을선택하면된다.</figcaption></figure>
           </div>
-        </div><div class="block-analogy">
+        </div>
+        <div class="block-analogy">
           <h3>🍽️ 쉬운 비유 — 식당 진동벨</h3>
           <p>손님(CPU)은 대화(다른 프로그램)를 하다가, <strong>진동벨(인터럽트)</strong>이 울리면 그때만 주방(장치)에 가요. 문 앞에서 계속 기다리지(폴링) 않아도 됩니다!</p>
         </div>
@@ -1178,11 +1377,29 @@
             <div class="io-step"><span class="io-num">4</span>저장된 상태 복원 → 원래 작업 재개</div>
           </div>
         </div>
+        <table class="simple">
+          <thead><tr><th>방식</th><th>특징</th></tr></thead>
+          <tbody>
+            <tr><td><strong>다수 인터럽트선</strong></td><td>우선순위가 높은 선을 CPU가 먼저 처리</td></tr>
+            <tr><td><strong>소프트웨어 폴</strong></td><td>인터럽트가 많을 때 순서대로 물어봄 (구현 단순)</td></tr>
+            <tr><td><strong>데이지체인</strong></td><td>장치를 우선순위 순으로 사슬처럼 연결</td></tr>
+          </tbody>
+        </table>
         <div class="sim-box">
           <p style="font-size:0.88rem;font-weight:700;margin-bottom:0.5rem">🔔 인터럽트 시뮬레이터</p>
           <p style="font-size:0.82rem;color:var(--text-muted)">CPU가 다른 일을 하다가 장치가 인터럽트를 보냅니다.</p>
           <button type="button" class="btn-lab" onclick="interruptSimRun()">인터럽트 1회 처리</button>
           <p id="intrLog" style="font-size:0.82rem;margin-top:0.5rem;color:var(--primary-dark);font-weight:600"></p>
+        </div>
+        <div class="block-lab">
+          <h3>🧪 §4 미니 실습 — 폴링 vs 인터럽트 선택</h3>
+          <p class="lab-desc">상황에 더 알맞은 방식을 고르세요.</p>
+          <p id="ioScenarioQ" style="font-size:0.88rem;font-weight:700">키보드: 입력 타이밍을 알 수 없다 → ?</p>
+          <div class="match-grid">
+            <button type="button" class="match-btn" onclick="ioScenarioPick('poll')">폴링</button>
+            <button type="button" class="match-btn" onclick="ioScenarioPick('intr')">인터럽트</button>
+          </div>
+          <p id="ioScenarioStat" style="font-size:0.82rem;color:var(--text-muted)">0 / 3</p>
         </div>
         <div class="one-line">인터럽트 = “필요할 때만 불러 주세요” — CPU 낭비를 줄입니다.</div>
         <div class="checkpoint-box" data-checkpoint="cp_s4">
@@ -1236,8 +1453,11 @@
             <li>대용량 전송(디스크·네트워크)에 유리</li>
             <li>전송 중 CPU는 <strong>다른 프로그램</strong> 실행 가능</li>
             <li>완료 시 인터럽트로 CPU에 알림</li>
+            <li><strong>DMA 처리 순서</strong>: CPU가 DMA에 시작 주소·길이·방향 설정 → DMA가 블록 전송 → 완료 인터럽트</li>
+            <li><strong>채널</strong>: 여러 I/O 모듈 중 하나를 골라 입출력 (DMA와 함께 교과서에서 소개)</li>
           </ul>
-        </div>        <div class="fig-section" data-section="s5">
+        </div>
+        <div class="fig-section" data-section="s5">
           <p class="fig-section-label">📚 교과서·수업 자료 그림</p>
           <div class="fig-gallery">
             <figure class="textbook-fig" data-fig-id="fig_18"><img src="images/cs5/fig_18.png" alt="(a)의채널선택기는여러개의입출력모듈중하나를선택하여입출력을수행하며" loading="lazy"><figcaption>(a)의채널선택기는여러개의입출력모듈중하나를선택하여입출력을수행하며</figcaption></figure>
@@ -1246,7 +1466,8 @@
             <figure class="textbook-fig" data-fig-id="fig_21"><img src="images/cs5/fig_21.png" alt="직접기억장치액세스를이용한입출력제어방식" loading="lazy"><figcaption>직접기억장치액세스를이용한입출력제어방식</figcaption></figure>
             <figure class="textbook-fig" data-fig-id="fig_22"><img src="images/cs5/fig_22.png" alt="직접기억장치액세스를이용한입출력제어방식" loading="lazy"><figcaption>직접기억장치액세스를이용한입출력제어방식</figcaption></figure>
           </div>
-        </div><div class="block-analogy">
+        </div>
+        <div class="block-analogy">
           <h3>🎓 쉬운 비유 — 교수님과 조교</h3>
           <p>교수님(CPU)이 1000장 서류를 직접 옮기면(폴링/인터럽트) 강의를 못 해요. <strong>조교(DMA)</strong>에게 “이 서류 창고(주기억)로 옮겨!” 하면 교수님은 수업(다른 프로그램)을 계속할 수 있어요.</p>
         </div>
@@ -1313,8 +1534,12 @@
             <li><strong>데이터 버스</strong>: 실제 데이터 (양방향)</li>
             <li><strong>주소 버스</strong>: 어디로 갈지 주소 (CPU → 장치)</li>
             <li><strong>제어 버스</strong>: 읽기/쓰기·인터럽트 신호</li>
+            <li><strong>인터페이스</strong>: 장치와 컴퓨터를 연결하는 규격 (USB, SATA, HDMI, 블루투스…)</li>
+            <li><strong>직렬 전송</strong>: 한 줄로 순서대로 · <strong>병렬 전송</strong>: 여러 줄로 동시에 (거리·속도 trade-off)</li>
+            <li><strong>스트로브</strong>: 한쪽이 “보냈어!” 신호 · <strong>핸드셰이킹</strong>: 보내는 쪽·받는 쪽이 준비 확인 후 전송</li>
           </ul>
-        </div>        <div class="fig-section" data-section="s6">
+        </div>
+        <div class="fig-section" data-section="s6">
           <p class="fig-section-label">📚 교과서·수업 자료 그림</p>
           <div class="fig-gallery">
             <figure class="textbook-fig" data-fig-id="fig_23"><img src="images/cs5/fig_23.png" alt="Ⅴ-05. 데이터 전송 · p.5" loading="lazy"><figcaption>Ⅴ-05. 데이터 전송 · p.5</figcaption></figure>
@@ -1323,7 +1548,8 @@
             <figure class="textbook-fig" data-fig-id="fig_26"><img src="images/cs5/fig_26.png" alt="인터페이스의종류" loading="lazy"><figcaption>인터페이스의종류</figcaption></figure>
             <figure class="textbook-fig" data-fig-id="fig_27"><img src="images/cs5/fig_27.png" alt="비동기 직렬 전송" loading="lazy"><figcaption>비동기 직렬 전송</figcaption></figure>
           </div>
-        </div><div class="block-analogy">
+        </div>
+        <div class="block-analogy">
           <h3>🏫 쉬운 비유 — 학교 복도</h3>
           <p>교실(CPU, RAM, I/O)마다 문이 있지만, <strong>복도(버스)</strong>는 하나! 한 번에 한 대만 복도를 쓸 수 있어요. <strong>교실 번호(주소)</strong>로 어디로 갈지 정합니다.</p>
         </div>
@@ -1353,6 +1579,30 @@
           </tbody>
         </table>
         <div class="one-line">버스 = 공유 복도, I/O 주소 = 장치를 찾는 교실 번호.</div>
+        <div class="block-lab">
+          <h3>🧪 §6 미니 실습 — 인터페이스·전송 맞추기</h3>
+          <p class="lab-desc">장치와 연결 규격을 맞춰 보세요.</p>
+          <p id="ifMatchQ" style="font-size:0.88rem;font-weight:700">외장 SSD를 메인보드에 연결할 때 흔히 쓰는 규격?</p>
+          <div class="match-grid" id="ifMatchBtns"></div>
+          <p id="ifMatchStat" style="font-size:0.82rem;color:var(--text-muted)">0 / 4</p>
+        </div>
+        <div class="block-lab">
+          <h3>🤝 핸드셰이킹 체험 (3차시)</h3>
+          <p class="lab-desc">보내는 쪽·받는 쪽이 준비됐는지 확인한 뒤 데이터를 보냅니다. 단계를 순서대로 눌러 보세요.</p>
+          <div class="hs-steps" id="hsSteps">
+            <span class="hs-step" data-hs="0">1. 송신 준비</span>
+            <span class="hs-step" data-hs="1">2. 수신 준비 확인</span>
+            <span class="hs-step" data-hs="2">3. 데이터 전송</span>
+            <span class="hs-step" data-hs="3">4. 수신 완료</span>
+          </div>
+          <button type="button" class="btn-lab" onclick="handshakeNext()">다음 단계</button>
+          <p id="hsLog" style="font-size:0.85rem;font-weight:600;color:var(--primary-dark);margin-top:0.5rem"></p>
+        </div>
+        <div class="checkpoint-box" data-checkpoint="cp_s6">
+          <h4>✋ 선생님 확인용 — §6 소감 (20자 이상)</h4>
+          <textarea id="cp_s6" placeholder="예: USB는 인터페이스이고, 핸드셰이킹은 보내는 쪽과 받는 쪽이 준비됐는지 확인하는 방식이에요."></textarea>
+          <p class="checkpoint-done" id="cp_s6_done"></p>
+        </div>
         <div class="block-quiz" data-quiz-group="s6">
           <h3>✅ 확인 퀴즈</h3>
           <div class="quiz-item" data-answer="1">
@@ -1384,8 +1634,8 @@
   <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-review">
     <div class="accordion-head">
       <span class="section-label">REVIEW</span>
-      <h2>🔄 종합 복습</h2>
-      <p class="accordion-teaser">상황 → I/O 방식 맞히기</p>
+      <h2>🔄 3차시 종합 복습</h2>
+      <p class="accordion-teaser">상황 → I/O 방식·버스·인터페이스</p>
     </div>
     <span class="accordion-icon">▼</span>
   </button>
@@ -1443,6 +1693,15 @@
             </div>
             <p class="quiz-feedback"></p>
           </div>
+          <div class="quiz-item" data-answer="1">
+            <p>Q6. USB·HDMI처럼 장치와 PC를 연결하는 규격을 통틀어 ?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">DMA</button>
+              <button type="button" class="quiz-opt" data-val="1">인터페이스</button>
+              <button type="button" class="quiz-opt" data-val="2">폴링</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
         </div>
       </div>
     </div>
@@ -1455,19 +1714,22 @@
     <div class="accordion-head">
       <span class="section-label">LAB</span>
       <h2>🔬 실습 연구소</h2>
-      <p class="accordion-teaser">I/O 방식 비교·버스·장치 분류</p>
+      <p class="accordion-teaser">9가지 실습 — 방식 비교·버스·분류·핸드셰이킹…</p>
     </div>
     <span class="accordion-icon">▼</span>
   </button>
   <div class="accordion-body" id="body-lab">
     <div class="accordion-body-inner">
       <div class="container">
-        <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:1rem">교과서 실습을 웹에서 직접 해 볼 수 있어요.</p>
+        <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:1rem">1·2·3차시마다 일부 실습을 § 안에서 하고, 여기서는 <strong>통합 실습</strong>을 모았어요. 탭을 바꿔가며 실행해 보세요.</p>
         <div class="block-lab">
           <div class="lab-tabs" role="tablist">
             <button type="button" class="lab-tab is-active" data-lab="io-compare">① I/O 방식 비교</button>
             <button type="button" class="lab-tab" data-lab="bus-sim">② 버스 경합</button>
             <button type="button" class="lab-tab" data-lab="device-sort">③ 장치 분류</button>
+            <button type="button" class="lab-tab" data-lab="handshake">④ 핸드셰이킹</button>
+            <button type="button" class="lab-tab" data-lab="mem-io">⑤ 메모리 매핑 퀴즈</button>
+            <button type="button" class="lab-tab" data-lab="transfer">⑥ 직렬 vs 병렬</button>
           </div>
           <div id="lab-io-compare" class="lab-panel is-active">
             <h3>1000바이트 전송 — CPU 사이클 비교</h3>
@@ -1516,7 +1778,55 @@
               <button type="button" class="sort-btn" id="sort-cam" onclick="deviceSortClick('cam')">📷 웹캠</button>
               <button type="button" class="sort-btn" id="sort-touch" onclick="deviceSortClick('touch')">📱 터치스크린</button>
               <button type="button" class="sort-btn" id="sort-nic" onclick="deviceSortClick('nic')">🌐 NIC</button>
+              <button type="button" class="sort-btn" id="sort-omr" onclick="deviceSortClick('omr')">📝 OMR</button>
+              <button type="button" class="sort-btn" id="sort-rfid" onclick="deviceSortClick('rfid')">📡 RFID</button>
             </div>
+          </div>
+          <div id="lab-handshake" class="lab-panel">
+            <h3>핸드셰이킹 4단계</h3>
+            <p class="lab-desc">§6과 동일한 체험입니다. 「다음 단계」를 4번 누르면 완료!</p>
+            <div class="hs-steps" id="hsStepsLab">
+              <span class="hs-step" data-hsl="0">1. 송신 준비</span>
+              <span class="hs-step" data-hsl="1">2. 수신 준비</span>
+              <span class="hs-step" data-hsl="2">3. 데이터 전송</span>
+              <span class="hs-step" data-hsl="3">4. 수신 완료</span>
+            </div>
+            <button type="button" class="btn-lab" onclick="handshakeLabNext()">다음 단계</button>
+            <p id="hsLabLog" style="font-size:0.85rem;font-weight:600;color:var(--primary-dark);margin-top:0.5rem"></p>
+          </div>
+          <div id="lab-mem-io" class="lab-panel">
+            <h3>메모리 매핑 vs 독립 I/O</h3>
+            <p class="lab-desc">설명에 맞는 방식을 고르세요.</p>
+            <div class="quiz-item" style="border:none;padding:0" id="memIoQuiz1">
+              <p style="font-size:0.9rem;margin-bottom:0.5rem">Q. I/O 장치를 RAM 주소처럼 같은 명령으로 접근한다 → ?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" onclick="memIoAnswer(0,true)">메모리 매핑 I/O</button>
+                <button type="button" class="quiz-opt" onclick="memIoAnswer(1,false)">독립(격리) I/O</button>
+              </div>
+            </div>
+            <div class="quiz-item" style="border:none;padding:0;margin-top:0.75rem" id="memIoQuiz2">
+              <p style="font-size:0.9rem;margin-bottom:0.5rem">Q. IN/OUT처럼 I/O 전용 명령·주소를 쓴다 → ?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" onclick="memIoAnswer2(0,false)">메모리 매핑 I/O</button>
+                <button type="button" class="quiz-opt" onclick="memIoAnswer2(1,true)">독립(격리) I/O</button>
+              </div>
+            </div>
+            <p id="memIoStat" style="font-size:0.82rem;color:var(--text-muted)">0 / 2 정답</p>
+          </div>
+          <div id="lab-transfer" class="lab-panel">
+            <h3>직렬 vs 병렬 전송</h3>
+            <p class="lab-desc">각 설명에 맞는 전송 방식을 고르세요.</p>
+            <p style="font-size:0.88rem;font-weight:700">USB처럼 선이 적고 멀리 보내기 좋은 방식 → ?</p>
+            <div class="match-grid">
+              <button type="button" class="match-btn" onclick="transferPick('serial',true)">직렬 전송</button>
+              <button type="button" class="match-btn" onclick="transferPick('parallel',false)">병렬 전송</button>
+            </div>
+            <p style="font-size:0.88rem;font-weight:700;margin-top:0.75rem">옛날 프린터 케이블처럼 여러 선으로 한 번에 비트를 보냄 → ?</p>
+            <div class="match-grid">
+              <button type="button" class="match-btn" onclick="transferPick2('serial',false)">직렬 전송</button>
+              <button type="button" class="match-btn" onclick="transferPick2('parallel',true)">병렬 전송</button>
+            </div>
+            <p id="transferStat" style="font-size:0.82rem;color:var(--text-muted)">0 / 2</p>
           </div>
         </div>
         <div class="checkpoint-box" data-checkpoint="cp_lab">
@@ -1637,7 +1947,7 @@
 <script>
 (function () {
   var GOOGLE_SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbzCS5Hdod0HNkDC4UWLN9glCu2FlvndpfQm-c94ozfWGgaiIYy2wrfSW1UGJCJJfMRufQ/exec';
-  var PANEL_IDS = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 'review', 'lab', 'submit', 'end'];
+  var PANEL_IDS = ['s0', 'ses2', 's1', 's2', 's3', 's4', 's5', 's6', 'review', 'lab', 'submit', 'end'];
   var MAIN_SECTIONS = ['s0', 's1', 's2', 's3', 's4', 's5', 's6'];
   var completed = {};
   var progress = { quizzes: {}, labs: {}, checkpoints: {} };
@@ -1670,14 +1980,18 @@
 
   var MISSION_DEFS = [
     { id: 'name', label: '이름 입력', test: function () { return !!(document.getElementById('studentName').value || '').trim(); } },
-    { id: 'quiz8', label: '퀴즈 8개 이상 풀기 (전체 ~12문항)', test: function () { return countQuizzesAnswered() >= 8; } },
+    { id: 'quiz8', label: '퀴즈 8개 이상 풀기 (전체 ~18문항)', test: function () { return countQuizzesAnswered() >= 8; } },
     { id: 'quiz6ok', label: '퀴즈 6개 이상 정답', test: function () { return countQuizzesCorrect() >= 6; } },
     { id: 'cp_s1', label: '§1 소감 20자 이상', test: function () { return getCheckpointText('cp_s1').length >= 20; } },
     { id: 'cp_s4', label: '§4 인터럽트 소감 20자 이상', test: function () { return getCheckpointText('cp_s4').length >= 20; } },
+    { id: 'cp_s6', label: '§6 버스·전송 소감 20자 이상', test: function () { return getCheckpointText('cp_s6').length >= 20; } },
     { id: 'cp_lab', label: '실습 소감 30자 이상', test: function () { return getCheckpointText('cp_lab').length >= 30; } },
-    { id: 'lab_io_compare', label: '입출력 방식 비교 실습 실행', test: function () { return progress.labs.io_compare && progress.labs.io_compare.done; } },
+    { id: 'lab_io_compare', label: 'I/O 방식 비교 실습 실행', test: function () { return progress.labs.io_compare && progress.labs.io_compare.done; } },
     { id: 'lab_bus', label: '버스 경합 시뮬레이션 1회', test: function () { return progress.labs.bus_sim && progress.labs.bus_sim.done; } },
     { id: 'lab_device', label: '장치 분류 6개 이상', test: function () { return deviceSortCount() >= 6; } },
+    { id: 'lab_timeline', label: '2차시 I/O 진화 순서 맞추기', test: function () { return progress.labs.io_timeline && progress.labs.io_timeline.done; } },
+    { id: 'lab_handshake', label: '핸드셰이킹 4단계 완료', test: function () { return progress.labs.handshake && progress.labs.handshake.done; } },
+    { id: 'lab_task', label: '§1 장치 맞추기 4개 이상 정답', test: function () { return (progress.labs.task_match && progress.labs.task_match.correct) >= 4; } },
     { id: 'summary', label: '한 줄 요약 20자 이상', test: function () { return getCheckpointText('reflectSummary').length >= 20; } }
   ];
 
@@ -1700,7 +2014,7 @@
     var mText = document.getElementById('missionProgressText');
     if (mFill) mFill.style.width = pct + '%';
     if (mText) mText.textContent = doneCount + ' / ' + total + ' 완료';
-    ['cp_s1', 'cp_s4', 'cp_lab'].forEach(function (id) {
+    ['cp_s1', 'cp_s4', 'cp_s6', 'cp_lab'].forEach(function (id) {
       var el = document.getElementById(id + '_done');
       var len = getCheckpointText(id).length;
       var need = id === 'cp_lab' ? 30 : 20;
@@ -1716,7 +2030,7 @@
   }
 
   function initCheckpointWatch() {
-    ['cp_s1', 'cp_s4', 'cp_lab', 'reflectSummary', 'reflectQuestion'].forEach(function (id) {
+    ['cp_s1', 'cp_s4', 'cp_s6', 'cp_lab', 'reflectSummary', 'reflectQuestion'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('input', updateMissionUI);
     });
@@ -2103,9 +2417,248 @@
     { id: 'spk', name: '🔊 스피커', ans: 'out' },
     { id: 'cam', name: '📷 웹캠', ans: 'in' },
     { id: 'touch', name: '📱 터치스크린', ans: 'both' },
-    { id: 'nic', name: '🌐 NIC', ans: 'both' }
+    { id: 'nic', name: '🌐 NIC', ans: 'both' },
+    { id: 'omr', name: '📝 OMR', ans: 'in' },
+    { id: 'rfid', name: '📡 RFID', ans: 'in' }
   ];
   var sortDone = {};
+
+  var taskMatchItems = [
+    { q: '시험 답안지를 자동으로 읽어야 한다', choices: ['OMR', '3D 프린터', '스피커', '모니터'], ans: 0 },
+    { q: '교실 출입문에 카드를 태그한다', choices: ['RFID', '키보드', '프린터', '마우스'], ans: 0 },
+    { q: '3D 모델 파일을 물체로 만든다', choices: ['3D 프린터', 'OMR', '마이크', 'NIC'], ans: 0 },
+    { q: '지문으로 스마트폰을 잠금 해제한다', choices: ['바이오메트릭', '스피커', '프린터', '웹캠만'], ans: 0 },
+    { q: '수업 자료를 큰 화면에 보여 준다', choices: ['모니터(LCD)', '키보드', 'OMR', 'RFID'], ans: 0 }
+  ];
+  var taskMatchIdx = 0;
+  var taskMatchCorrect = 0;
+
+  function initTaskMatch() {
+    var box = document.getElementById('taskMatchBtns');
+    if (!box) return;
+    renderTaskMatch();
+  }
+
+  function renderTaskMatch() {
+    var box = document.getElementById('taskMatchBtns');
+    var prompt = document.getElementById('taskMatchPrompt');
+    var stat = document.getElementById('taskMatchStat');
+    if (!box || taskMatchIdx >= taskMatchItems.length) {
+      if (prompt) prompt.textContent = '🎉 §1 장치 맞추기 완료!';
+      if (stat) stat.textContent = '정답 ' + taskMatchCorrect + ' / ' + taskMatchItems.length;
+      markLab('task_match', { correct: taskMatchCorrect });
+      return;
+    }
+    var item = taskMatchItems[taskMatchIdx];
+    if (prompt) prompt.textContent = item.q + ' → ?';
+    box.innerHTML = '';
+    item.choices.forEach(function (label, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'match-btn';
+      btn.textContent = label;
+      btn.onclick = function () {
+        var ok = i === item.ans;
+        if (ok) { btn.classList.add('ok'); taskMatchCorrect++; }
+        else btn.classList.add('bad');
+        box.querySelectorAll('.match-btn').forEach(function (b) { b.disabled = true; });
+        taskMatchIdx++;
+        if (stat) stat.textContent = taskMatchIdx + ' / ' + taskMatchItems.length + ' (정답 ' + taskMatchCorrect + ')';
+        setTimeout(renderTaskMatch, 700);
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  var regMatchQs = [
+    { q: '「장치가 바쁜지·준비됐는지」를 알려 주는 곳은?', ans: 'status' },
+    { q: '「CPU가 장치에 명령을 내리는」 곳은?', ans: 'control' },
+    { q: '「실제 데이터 0·1」이 오가는 곳은?', ans: 'data' }
+  ];
+  var regMatchIdx = 0;
+  var regMatchOk = 0;
+
+  window.regMatchPick = function (pick) {
+    if (regMatchIdx >= regMatchQs.length) return;
+    var item = regMatchQs[regMatchIdx];
+    var ok = pick === item.ans;
+    if (ok) regMatchOk++;
+    regMatchIdx++;
+    var qEl = document.getElementById('regMatchQ');
+    var st = document.getElementById('regMatchStat');
+    if (st) st.textContent = regMatchOk + ' / ' + regMatchQs.length + ' 정답';
+    if (regMatchIdx < regMatchQs.length && qEl) qEl.textContent = regMatchQs[regMatchIdx].q;
+    else if (qEl) qEl.textContent = '✅ 레지스터 맞추기 완료!';
+    markLab('reg_match', { correct: regMatchOk });
+    _scheduleSave();
+  };
+
+  var ioTimelineOrder = ['poll', 'intr', 'dma'];
+  var ioTimelineStep = 0;
+
+  window.ioTimelinePick = function (key) {
+    var msg = document.getElementById('ioTimelineMsg');
+    if (ioTimelineStep >= ioTimelineOrder.length) return;
+    var chip = document.querySelector('.timeline-chip[data-order="' + key + '"]');
+    if (key === ioTimelineOrder[ioTimelineStep]) {
+      if (chip) chip.classList.add('correct');
+      ioTimelineStep++;
+      if (msg) msg.textContent = ioTimelineStep < 3 ? (ioTimelineStep + 1) + '번째: CPU 낭비가 줄어드는 다음 방식을 고르세요.' : '🎉 정답! 폴링 → 인터럽트 → DMA';
+      if (ioTimelineStep >= 3) markLab('io_timeline');
+    } else {
+      if (chip) chip.classList.add('wrong');
+      if (msg) msg.textContent = '순서가 달라요. 폴링(가장 낭비) → 인터럽트 → DMA(가장 효율) 순으로 다시 눌러 보세요.';
+      ioTimelineStep = 0;
+      document.querySelectorAll('.timeline-chip').forEach(function (c) { c.classList.remove('correct', 'wrong'); });
+    }
+    _scheduleSave();
+  };
+
+  var ioScenarios = [
+    { q: '키보드: 입력 타이밍을 알 수 없다', ans: 'intr' },
+    { q: '온도 센서: 1초마다 값을 읽으면 된다', ans: 'poll' },
+    { q: '마우스 클릭: 언제 입력될지 모른다', ans: 'intr' }
+  ];
+  var ioScenarioIdx = 0;
+  var ioScenarioOk = 0;
+
+  window.ioScenarioPick = function (pick) {
+    if (ioScenarioIdx >= ioScenarios.length) return;
+    var item = ioScenarios[ioScenarioIdx];
+    var ok = pick === item.ans;
+    if (ok) ioScenarioOk++;
+    ioScenarioIdx++;
+    var qEl = document.getElementById('ioScenarioQ');
+    var st = document.getElementById('ioScenarioStat');
+    if (st) st.textContent = ioScenarioOk + ' / ' + ioScenarios.length;
+    if (ioScenarioIdx < ioScenarios.length && qEl) qEl.textContent = ioScenarios[ioScenarioIdx].q + ' → ?';
+    else if (qEl) qEl.textContent = '✅ 시나리오 완료!';
+    markLab('io_scenario', { correct: ioScenarioOk });
+    _scheduleSave();
+  };
+
+  var ifMatchItems = [
+    { q: '외장 SSD를 메인보드에 연결할 때 흔히 쓰는 규격?', choices: ['SATA / USB', 'HDMI', '오디오 잭', 'OMR'], ans: 0 },
+    { q: '모니터에 영상·음성을 한 케이블로 보낼 때', choices: ['HDMI', 'RFID', '키보드 PS/2', 'OMR'], ans: 0 },
+    { q: '스마트폰 충전·데이터 겸용 단자', choices: ['USB-C', '주소 버스', '폴링', 'ISR'], ans: 0 },
+    { q: '무선 이어폰·마우스에 자주 쓰는 규격', choices: ['블루투스', '병렬 LPT', 'DMA 채널', '상태 레지스터'], ans: 0 }
+  ];
+  var ifMatchIdx = 0;
+  var ifMatchOk = 0;
+
+  function initIfMatch() {
+    renderIfMatch();
+  }
+
+  function renderIfMatch() {
+    var box = document.getElementById('ifMatchBtns');
+    var qEl = document.getElementById('ifMatchQ');
+    var st = document.getElementById('ifMatchStat');
+    if (!box || ifMatchIdx >= ifMatchItems.length) {
+      if (qEl) qEl.textContent = '✅ 인터페이스 맞추기 완료!';
+      if (st) st.textContent = ifMatchOk + ' / ' + ifMatchItems.length;
+      markLab('if_match', { correct: ifMatchOk });
+      return;
+    }
+    var item = ifMatchItems[ifMatchIdx];
+    if (qEl) qEl.textContent = item.q;
+    box.innerHTML = '';
+    item.choices.forEach(function (label, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'match-btn';
+      btn.textContent = label;
+      btn.onclick = function () {
+        if (i === item.ans) { btn.classList.add('ok'); ifMatchOk++; }
+        else btn.classList.add('bad');
+        box.querySelectorAll('.match-btn').forEach(function (b) { b.disabled = true; });
+        ifMatchIdx++;
+        if (st) st.textContent = ifMatchOk + ' / ' + ifMatchItems.length;
+        setTimeout(renderIfMatch, 600);
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  var hsStep = 0;
+  var hsMsgs = ['송신 측: 데이터 보낼 준비 완료', '수신 측: 받을 준비 OK (ACK)', '데이터 버스로 전송 중…', '수신 완료! 다음 패킷 가능'];
+
+  function _paintHs(containerId, step, total) {
+    var root = document.getElementById(containerId);
+    if (!root) return;
+    root.querySelectorAll('.hs-step').forEach(function (el, i) {
+      el.classList.remove('on', 'done');
+      if (i < step) el.classList.add('done');
+      else if (i === step) el.classList.add('on');
+    });
+  }
+
+  window.handshakeNext = function () {
+    var log = document.getElementById('hsLog');
+    if (hsStep >= 4) return;
+    if (log) log.textContent = hsMsgs[hsStep];
+    _paintHs('hsSteps', hsStep, 4);
+    hsStep++;
+    if (hsStep >= 4) {
+      markLab('handshake');
+      if (log) log.textContent = '✅ 핸드셰이킹 4단계 완료 — 보내는 쪽·받는 쪽이 준비를 확인한 뒤 전송했어요.';
+    }
+    _scheduleSave();
+  };
+
+  var hsLabStep = 0;
+  window.handshakeLabNext = function () {
+    var log = document.getElementById('hsLabLog');
+    if (hsLabStep >= 4) return;
+    if (log) log.textContent = hsMsgs[hsLabStep];
+    _paintHs('hsStepsLab', hsLabStep, 4);
+    hsLabStep++;
+    if (hsLabStep >= 4) {
+      markLab('handshake');
+      if (log) log.textContent = '✅ 핸드셰이킹 완료!';
+    }
+    _scheduleSave();
+  };
+
+  var memIoScore = 0;
+  window.memIoAnswer = function (idx, ok) {
+    if (document.getElementById('memIoQuiz1').classList.contains('answered')) return;
+    document.getElementById('memIoQuiz1').classList.add('answered');
+    if (ok) memIoScore++;
+    _memIoUpdate();
+  };
+  window.memIoAnswer2 = function (idx, ok) {
+    if (document.getElementById('memIoQuiz2').classList.contains('answered')) return;
+    document.getElementById('memIoQuiz2').classList.add('answered');
+    if (ok) memIoScore++;
+    _memIoUpdate();
+  };
+  function _memIoUpdate() {
+    var st = document.getElementById('memIoStat');
+    if (st) st.textContent = memIoScore + ' / 2 정답';
+    if (memIoScore >= 2) markLab('mem_io');
+    _scheduleSave();
+  }
+
+  var transferScore = 0;
+  window.transferPick = function (type, ok) {
+    if (progress.labs.transfer_q1) return;
+    progress.labs.transfer_q1 = true;
+    if (ok) transferScore++;
+    _transferUpdate();
+  };
+  window.transferPick2 = function (type, ok) {
+    if (progress.labs.transfer_q2) return;
+    progress.labs.transfer_q2 = true;
+    if (ok) transferScore++;
+    _transferUpdate();
+  };
+  function _transferUpdate() {
+    var st = document.getElementById('transferStat');
+    if (st) st.textContent = transferScore + ' / 2';
+    if (transferScore >= 2) markLab('transfer');
+    _scheduleSave();
+  }
 
   window.sortPickBucket = function (bucket) {
     sortBucket = bucket;
@@ -2330,6 +2883,8 @@
     initLabTabs();
     initCheckpointWatch();
     initFlipCards();
+    initTaskMatch();
+    initIfMatch();
     sortPickBucket('in');
     updateMissionUI();
     markComplete('s0');
