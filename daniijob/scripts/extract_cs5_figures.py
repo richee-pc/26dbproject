@@ -18,8 +18,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PDF_DIR = ROOT / "컴구_5단원"
+REPO_ROOT = ROOT.parent
+SOURCE_DIRS = [
+    ROOT / "컴구_5단원",
+    REPO_ROOT / "컴구_5단원",
+]
 OUT_DIR = ROOT / "assets" / "images" / "cs5"
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 HTML_PATH = ROOT / "assets" / "cs_5.html"
 MANIFEST_PATH = OUT_DIR / "manifest.json"
 
@@ -40,6 +45,52 @@ SECTION_KEYWORDS: dict[str, list[str]] = {
     "s5": ["DMA", "직접 메모리", "조교", "전송"],
     "s6": ["버스", "주소 버스", "데이터 버스", "제어 버스", "메모리 맵", "고립", "포트"],
 }
+
+
+
+
+def _find_source_dirs() -> list[Path]:
+    found = []
+    for d in SOURCE_DIRS:
+        if d.is_dir():
+            found.append(d)
+    return found
+
+
+def _list_source_files() -> tuple[list[Path], list[Path]]:
+    pdfs, images = [], []
+    for d in _find_source_dirs():
+        for p in sorted(d.iterdir()):
+            if p.name.startswith(".") or p.name == "README.md":
+                continue
+            ext = p.suffix.lower()
+            if ext == ".pdf":
+                pdfs.append(p)
+            elif ext in IMAGE_EXTS:
+                images.append(p)
+    return pdfs, images
+
+
+def _import_from_images(image_paths: list[Path]) -> list[dict]:
+    figures: list[dict] = []
+    for i, path in enumerate(image_paths, start=1):
+        num = i
+        m = re.search(r"(?:fig[_-]?|그림[_-]?)?(\d+)", path.stem, re.I)
+        if m:
+            num = int(m.group(1))
+        caption = path.stem.replace("_", " ")
+        if not re.search(r"그림", caption):
+            caption = f"〈그림 Ⅴ-{num}〉 {caption}"
+        figures.append({
+            "num": num,
+            "caption": caption,
+            "image": path.read_bytes(),
+            "ext": "png" if path.suffix.lower() == ".png" else path.suffix.lower().lstrip("."),
+            "page": 0,
+            "source": path.name,
+        })
+    figures.sort(key=lambda x: x["num"])
+    return figures
 
 
 def _score_section(caption: str) -> str:
@@ -263,20 +314,39 @@ def ensure_fig_css(html: str) -> str:
 
 
 def main() -> None:
-    pdfs = sorted(PDF_DIR.glob("*.pdf"))
-    if not pdfs:
-        print(f"❌ PDF 없음: {PDF_DIR}/")
-        print("   이 폴더에 5단원 PDF를 넣고 다시 실행하세요.")
-        print(f"   README: {PDF_DIR / 'README.md'}")
+    dirs = _find_source_dirs()
+    if not dirs:
+        print("❌ 컴구_5단원 폴더를 찾을 수 없습니다.")
+        print("   다음 중 한 곳에 폴더를 만들어 주세요:")
+        for d in SOURCE_DIRS:
+            print(f"   - {d}")
         sys.exit(1)
 
-    print(f"📂 PDF {len(pdfs)}개 발견")
+    pdfs, images = _list_source_files()
+    print("📂 소스 폴더:", ", ".join(str(d.relative_to(REPO_ROOT)) for d in dirs))
+    print(f"   PDF {len(pdfs)}개, 이미지 {len(images)}개")
+
+    if not pdfs and not images:
+        print("\n❌ PDF/이미지 파일이 없습니다. (README.md만 있음)")
+        print("   GitHub에서 daniijob/컴구_5단원/ 폴더를 연 뒤")
+        print("   「Add file → Upload files」로 PDF를 업로드하고 Commit 해 주세요.")
+        for d in dirs:
+            print(f"\n   현재 {d} 내용:")
+            for p in sorted(d.iterdir()):
+                print(f"     - {p.name}")
+        sys.exit(1)
+
     all_figures: list[dict] = []
-    for pdf in pdfs:
-        print(f"\n📄 {pdf.name}")
-        figs = _extract_from_pdf(pdf)
-        print(f"   → 그림 {len(figs)}개 추출")
-        all_figures.extend(figs)
+    if pdfs:
+        print(f"\n📄 PDF {len(pdfs)}개 처리")
+        for pdf in pdfs:
+            print(f"  · {pdf.name}")
+            figs = _extract_from_pdf(pdf)
+            print(f"    → 그림 {len(figs)}개 추출")
+            all_figures.extend(figs)
+    if images:
+        print(f"\n🖼️ 이미지 {len(images)}개 직접 사용")
+        all_figures.extend(_import_from_images(images))
 
     if not all_figures:
         print("\n❌ 추출된 그림이 없습니다. PDF 품질·스캔 여부를 확인하세요.")
