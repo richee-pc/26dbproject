@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I/O 탐험대 | 컴퓨터 구조 5단원 — 입출력 장치</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #f97316;
+      --primary-dark: #c2410c;
+      --accent: #3b82f6;
+      --accent-soft: #dbeafe;
+      --mint: #6ee7b7;
+      --mint-dark: #059669;
+      --purple: #8b5cf6;
+      --purple-soft: #ede9fe;
+      --warn: #fef9c3;
+      --warn-text: #854d0e;
+      --success: #22c55e;
+      --bg: #fff7ed;
+      --surface: #fff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #fed7aa;
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Gowun Dodum', -apple-system, 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+    .hero {
+      background: linear-gradient(160deg, #c2410c 0%, #f97316 55%, #fb7185 100%);
+      color: #fff;
+      padding: 3.5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-content { position: relative; max-width: 680px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.25);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 1rem;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .hero h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.35; margin-bottom: 0.75rem; }
+    .hero-lead { font-size: 1.02rem; opacity: 0.95; margin-bottom: 1.5rem; }
+    .hero-story {
+      text-align: left;
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      font-size: 0.95rem;
+      border: 2px solid rgba(255,255,255,0.25);
+      margin-bottom: 1.5rem;
+    }
+    .hero-story p { margin-bottom: 0.65rem; }
+    .hero-story p:last-child { margin-bottom: 0; }
+    .btn-start {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.75rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .btn-start:hover { transform: translateY(-2px); }
+    .progress-wrap {
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      padding: 0.6rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 110;
+    }
+    .progress-inner { max-width: 960px; margin: 0 auto; }
+    .progress-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.35rem; display: flex; justify-content: space-between; }
+    .progress-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.4s ease; border-radius: 999px; }
+    nav.main-nav {
+      position: sticky;
+      top: 52px;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding: 0.6rem 1rem;
+    }
+    nav.main-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.5rem;
+      justify-content: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    nav.main-nav a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+    }
+    nav.main-nav a:hover, nav.main-nav a.is-active { color: var(--primary-dark); background: var(--accent-soft); }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
+    section.accordion-panel { border-bottom: 2px solid var(--border); background: rgba(255,255,255,0.4); }
+    section.accordion-panel.alt { background: rgba(255,255,255,0.65); }
+    section.accordion-panel.is-open { background: #fff; }
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.25rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .accordion-trigger:hover { background: rgba(249, 115, 22, 0.08); }
+    .accordion-panel.is-open .accordion-trigger { background: #ffedd5; }
+    .accordion-head h2 { font-size: clamp(1.15rem, 3vw, 1.45rem); font-weight: 800; margin: 0.2rem 0; }
+    .section-label { font-size: 0.72rem; color: var(--primary-dark); font-weight: 700; letter-spacing: 0.06em; }
+    .accordion-teaser { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .accordion-panel.is-open .accordion-teaser { white-space: normal; }
+    .accordion-icon {
+      flex-shrink: 0;
+      width: 2rem; height: 2rem;
+      border-radius: 50%;
+      background: #ffedd5;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      transition: transform 0.3s;
+    }
+    .accordion-panel.is-open .accordion-icon { transform: rotate(180deg); }
+    .accordion-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease; }
+    .accordion-panel.is-open .accordion-body { grid-template-rows: 1fr; }
+    .accordion-body-inner { overflow: hidden; padding-bottom: 2rem; }
+    .block-def, .block-analogy, .block-quiz {
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .block-def { background: #fff; border: 2px solid var(--border); }
+    .block-def h3, .block-analogy h3, .block-quiz h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .block-analogy { background: #ecfdf5; border: 2px solid var(--mint); }
+    .block-quiz { background: var(--purple-soft); border: 2px solid #c4b5fd; }
+    .one-line {
+      background: var(--warn);
+      color: var(--warn-text);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 1rem 0 1.25rem;
+      border-left: 4px solid #eab308;
+    }
+    .one-line::before { content: '📌 한 줄 정리: '; }
+    ul.content-list { padding-left: 1.2rem; margin: 0.5rem 0; }
+    ul.content-list li { margin-bottom: 0.4rem; color: var(--text-muted); font-size: 0.92rem; }
+    ul.content-list strong { color: var(--text); }
+    table.simple { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.75rem 0; }
+    table.simple th, table.simple td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; }
+    table.simple th { background: #ffedd5; }
+    .viz {
+      background: #f8fafc;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+    .viz-title { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 700; }
+    .pyramid { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .pyr-level {
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+    }
+    .pyr-level.l1 { width: 28%; background: #ef4444; }
+    .pyr-level.l2 { width: 42%; background: #f97316; }
+    .pyr-level.l3 { width: 58%; background: var(--accent); }
+    .pyr-level.l4 { width: 74%; background: #6366f1; }
+    .pyr-level.l5 { width: 92%; background: #64748b; }
+    .pyr-cap { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.5rem; }
+    .flow-io {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .flow-box { padding: 0.4rem 0.65rem; border-radius: 8px; background: #ffedd5; }
+    .flow-box.input { background: #dbeafe; color: #1e40af; }
+    .flow-box.output { background: #fce7f3; color: #9d174d; }
+    .flow-box.cpu { background: #fef9c3; color: #854d0e; }
+    .flow-box.mem { background: #d1fae5; color: #065f46; }
+    .flow-arrow { color: var(--text-muted); }
+    .io-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 360px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .io-step {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+    }
+    .io-num {
+      width: 1.6rem; height: 1.6rem;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    .device-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    .device-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.5rem;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+    .device-card .icon { font-size: 1.4rem; display: block; margin-bottom: 0.25rem; }
+    .device-card .tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      margin-top: 0.25rem;
+      font-weight: 700;
+    }
+    .device-card .tag.in { background: #dbeafe; color: #1e40af; }
+    .device-card .tag.out { background: #fce7f3; color: #9d174d; }
+    .device-card .tag.both { background: #fef9c3; color: #854d0e; }
+    .controller-viz {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .ctrl-box {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-width: 90px;
+    }
+    .ctrl-box.highlight { border-color: var(--primary); background: #ffedd5; }
+    .ctrl-arrow { font-size: 1.2rem; color: var(--primary-dark); }
+    .reg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+    .reg-chip {
+      background: #1e293b;
+      color: #fff;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .sim-box {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin: 0.75rem 0;
+    }
+    .sim-meter {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 7px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+    .sim-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #ef4444);
+      transition: width 0.4s ease;
+      border-radius: 7px;
+    }
+    .sim-stat { font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); }
+    .bus-diagram {
+      position: relative;
+      padding: 1rem 0.5rem;
+    }
+    .bus-line {
+      height: 8px;
+      background: linear-gradient(90deg, var(--accent), #6366f1);
+      border-radius: 4px;
+      margin: 0.75rem 0;
+      position: relative;
+    }
+    .bus-nodes {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .bus-node {
+      flex: 1;
+      min-width: 70px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.5rem 0.35rem;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+    }
+    .bus-node.active { border-color: var(--primary); background: #ffedd5; box-shadow: 0 0 0 3px rgba(249,115,22,0.3); }
+    .bus-types { display: grid; gap: 0.5rem; text-align: left; max-width: 400px; margin: 0 auto; }
+    .bus-type-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.82rem;
+    }
+    .bus-type-bar { height: 6px; border-radius: 3px; flex: 1; max-width: 80px; }
+    .bus-type-bar.data { background: var(--accent); }
+    .bus-type-bar.addr { background: var(--primary); }
+    .bus-type-bar.ctrl { background: #6366f1; }
+    .quiz-item { margin-bottom: 1rem; }
+    .quiz-item p { font-size: 0.92rem; margin-bottom: 0.5rem; font-weight: 600; }
+    .quiz-options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .quiz-opt {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 2px solid #c4b5fd;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .quiz-opt:hover { background: #f5f3ff; }
+    .quiz-opt.correct { background: #bbf7d0; border-color: var(--success); }
+    .quiz-opt.wrong { background: #fecaca; border-color: #ef4444; }
+    .quiz-feedback { font-size: 0.82rem; margin-top: 0.35rem; min-height: 1.2em; }
+    details.advanced {
+      margin-top: 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      background: #f8fafc;
+    }
+    details.advanced summary { cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--primary-dark); }
+    .think-cards { display: grid; gap: 1rem; margin-top: 1rem; }
+    .think-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem;
+    }
+    .think-card h4 { font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--primary-dark); }
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .flip-card {
+      perspective: 600px;
+      height: 100px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      border: 2px solid var(--border);
+    }
+    .flip-front { background: #ffedd5; color: var(--primary-dark); }
+    .flip-back { background: #fff; color: var(--text); transform: rotateY(180deg); }
+    footer.site-footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: #ffedd5;
+    }
+    .block-lab {
+      background: linear-gradient(135deg, #fff7ed 0%, var(--accent-soft) 100%);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin: 1.5rem 0;
+    }
+    .block-lab h3 { font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 0.35rem; }
+    .block-lab .lab-desc { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .lab-tab {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .lab-tab.is-active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .lab-panel { display: none; }
+    .lab-panel.is-active { display: block; }
+    .lab-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-bottom: 0.75rem; }
+    .lab-field label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--text-muted); }
+    .lab-field input, .lab-field select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.65rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      min-width: 4.5rem;
+    }
+    .btn-lab {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-lab.secondary { background: #e2e8f0; color: var(--text); }
+    .btn-lab:hover { filter: brightness(1.05); }
+    .lab-log {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      max-height: 140px;
+      overflow-y: auto;
+      margin-top: 0.75rem;
+      font-family: ui-monospace, monospace;
+      line-height: 1.5;
+    }
+    .stat-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+    .stat-pill {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .compare-bars { display: grid; gap: 0.65rem; margin: 1rem 0; }
+    .compare-bar-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; }
+    .compare-bar-label { width: 5rem; font-weight: 700; flex-shrink: 0; }
+    .compare-bar-track { flex: 1; height: 22px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+    .compare-bar-fill { height: 100%; border-radius: 6px; transition: width 0.6s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.4rem; font-size: 0.7rem; color: #fff; font-weight: 700; }
+    .compare-bar-fill.poll { background: #ef4444; }
+    .compare-bar-fill.intr { background: var(--primary); }
+    .compare-bar-fill.dma { background: var(--accent); }
+    .sort-devices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+    .sort-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sort-btn:hover { border-color: var(--primary); }
+    .sort-btn.sorted-in { background: #dbeafe; border-color: var(--accent); }
+    .sort-btn.sorted-out { background: #fce7f3; border-color: #ec4899; }
+    .sort-btn.sorted-both { background: #fef9c3; border-color: #eab308; }
+    .sort-prompt {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+    .sort-buckets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .sort-bucket {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .sort-bucket.is-active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .student-bar {
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+    .student-bar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-end;
+    }
+    .student-bar .lab-field input { min-width: 7rem; }
+    .block-submit {
+      background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 50%, #ffedd5 100%);
+      border: 3px solid #f59e0b;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+    .block-submit h3 { color: #b45309; font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .mission-list { list-style: none; margin: 1rem 0; }
+    .mission-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed rgba(0,0,0,0.08);
+    }
+    .mission-list li.done { color: #166534; }
+    .mission-list li.pending { color: var(--text-muted); }
+    .mission-check {
+      flex-shrink: 0;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      background: #fff;
+    }
+    .mission-list li.done .mission-check { background: var(--success); border-color: var(--success); color: #fff; }
+    .reflect-field { margin-bottom: 1rem; }
+    .reflect-field label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .reflect-field textarea {
+      width: 100%;
+      min-height: 72px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 0.65rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      resize: vertical;
+    }
+    .btn-submit-teacher {
+      background: #059669;
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.35);
+      margin-top: 0.5rem;
+    }
+    .btn-submit-teacher:disabled { opacity: 0.5; cursor: not-allowed; }
+    .submit-status { font-size: 0.88rem; margin-top: 0.75rem; min-height: 1.3em; font-weight: 600; }
+    .checkpoint-box {
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .checkpoint-box h4 { font-size: 0.9rem; color: #c2410c; margin-bottom: 0.5rem; }
+    .checkpoint-box textarea {
+      width: 100%;
+      min-height: 56px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 0.5rem;
+      border: 2px solid #fed7aa;
+      border-radius: 8px;
+    }
+    .checkpoint-done { font-size: 0.8rem; color: #166534; margin-top: 0.35rem; }
+    .summary-card {
+      background: linear-gradient(135deg, #ffedd5, #fff);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+    .summary-card p { font-size: 1rem; font-weight: 700; color: var(--primary-dark); }
+    @media (max-width: 600px) {
+      nav.main-nav a { font-size: 0.72rem; padding: 0.3rem 0.5rem; }
+      .flip-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <span class="hero-badge" style="display:inline-flex;align-items:center;gap:0.4rem">🏫 조대부고 2학년 · 컴퓨터 구조 5단원 · <span style="background:#ec4899;color:#fff;padding:0.1rem 0.5rem;border-radius:12px;font-size:0.7rem;letter-spacing:1px">ptp 💜</span></span>
+    <h1>I/O 탐험대<br>컴퓨터 구조 5단원 — 입출력 장치</h1>
+    <p class="hero-lead">CPU와 세상을 잇는 입출력! 쉬운 말과 비유로 배워요.</p>
+    <div class="hero-story">
+      <p><strong>🎮 키보드를 눌렀는데 반응이 없을 때</strong></p>
+      <p>게임 중 키를 눌러도 캐릭터가 안 움직인다면? CPU는 아주 바쁜데 <strong>입력 장치</strong>와 <strong>출력 장치</strong> 사이에서 데이터가 막혔을 수 있어요.</p>
+      <p>4단원에서 배운 <strong>주기억</strong>은 CPU 옆 창고였다면, 5단원은 CPU가 <strong>바깥 세계와 대화</strong>하는 방법—폴링, 인터럽트, DMA—을 탐험해요!</p>
+    </div>
+    <button type="button" class="btn-start" onclick="openPanel('s0', true)">탐험 시작하기 →</button>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-label">
+      <span>학습 진행</span>
+      <span id="progressText">0 / 7 완료</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" style="margin-top:0.35rem">
+      <span>학습 미션</span>
+      <span id="missionProgressText">0 / 0 완료</span>
+    </div>
+    <div class="progress-bar" style="height:6px;margin-top:0.2rem"><div class="progress-fill" id="missionProgressFill" style="background:linear-gradient(90deg,#f59e0b,#059669)"></div></div>
+  </div>
+</div>
+
+<div class="student-bar">
+  <div class="student-bar-inner">
+    <div class="lab-field">
+      <label for="studentName">이름 *</label>
+      <input type="text" id="studentName" placeholder="홍길동" maxlength="20" autocomplete="name">
+    </div>
+    <div class="lab-field">
+      <label for="studentClass">학번·반 (예: 3-1-12)</label>
+      <input type="text" id="studentClass" placeholder="3학년 1반 12번" maxlength="30">
+    </div>
+    <p style="font-size:0.78rem;color:var(--text-muted);flex:1;min-width:200px">미션을 완료한 뒤 맨 아래 <strong>「선생님께 제출」</strong>에서 제출해 주세요.</p>
+  </div>
+  <div style="display:flex;align-items:center;gap:0.5rem;padding:0.3rem 1rem 0.4rem;background:var(--warn);border-bottom:1px solid #fde68a;flex-wrap:wrap">
+    <span id="saveStatus" style="font-size:0.78rem;color:var(--warn-text)">자동 저장 대기 중</span>
+    <button type="button" onclick="window._saveNow && window._saveNow()" style="font-size:0.75rem;padding:0.2rem 0.6rem;border:1px solid #d97706;border-radius:6px;background:#fff;cursor:pointer">💾 지금 저장</button>
+    <button type="button" onclick="window._loadSave && window._loadSave()" style="font-size:0.75rem;padding:0.2rem 0.6rem;border:1px solid #059669;border-radius:6px;background:#fff;cursor:pointer">📂 불러오기</button>
+    <button type="button" onclick="if(confirm('정말 저장 기록을 삭제할까요?')){localStorage.removeItem('cs5_save');location.reload()}" style="font-size:0.75rem;padding:0.2rem 0.6rem;border:1px solid #dc2626;border-radius:6px;background:#fff;cursor:pointer;margin-left:auto">🗑️ 초기화</button>
+  </div>
+</div>
+
+<nav class="main-nav" aria-label="단원 목차">
+  <ul>
+    <li><a href="#s0" data-panel="s0">지도</a></li>
+    <li><a href="#s1" data-panel="s1">§1 입출력</a></li>
+    <li><a href="#s2" data-panel="s2">§2 컨트롤러</a></li>
+    <li><a href="#s3" data-panel="s3">§3 폴링</a></li>
+    <li><a href="#s4" data-panel="s4">§4 인터럽트</a></li>
+    <li><a href="#s5" data-panel="s5">§5 DMA</a></li>
+    <li><a href="#s6" data-panel="s6">§6 버스</a></li>
+    <li><a href="#review" data-panel="review">🔄 복습</a></li>
+    <li><a href="#lab" data-panel="lab">🔬 실습</a></li>
+    <li><a href="#submit" data-panel="submit">📤 제출</a></li>
+    <li><a href="#end" data-panel="end">마무리</a></li>
+  </ul>
+</nav>
+
+<main id="accordionMain">
+
+<!-- s0 START -->
+<section id="s0" class="accordion-panel is-open">
+  <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="body-s0">
+    <div class="accordion-head">
+      <span class="section-label">START</span>
+      <h2>오늘의 탐험 지도</h2>
+      <p class="accordion-teaser">5단원에서 만날 6개 거점</p>
+    </div>
+    <span class="accordion-icon" aria-hidden="true">▼</span>
+  </button>
+  <div class="accordion-body" id="body-s0" role="region">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="block-def">
+          <h3>🗺️ 이번 단원에서 배울 것</h3>
+          <table class="simple">
+            <thead><tr><th>순서</th><th>주제</th><th>핵심</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>입출력 장치</td><td>입력·출력·양방향</td></tr>
+              <tr><td>2</td><td>장치 컨트롤러</td><td>CPU와 장치 사이 통역사</td></tr>
+              <tr><td>3</td><td>폴링</td><td>CPU가 계속 확인 (낭비↑)</td></tr>
+              <tr><td>4</td><td>인터럽트 ★</td><td>장치가 CPU를 깨움</td></tr>
+              <tr><td>5</td><td>DMA</td><td>조교(DMA)가 직접 옮김</td></tr>
+              <tr><td>6</td><td>버스·I/O 주소</td><td>데이터·주소·제어 통로</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="viz">
+          <div class="viz-title">컨셉: 사용자 ↔ 입출력 ↔ CPU·주기억</div>
+          <div class="flow-io">
+            <span class="flow-box">👤 사용자</span>
+            <span class="flow-arrow">↔</span>
+            <span class="flow-box input">입력 장치</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-box cpu">CPU</span>
+            <span class="flow-arrow">↔</span>
+            <span class="flow-box mem">주기억</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-box output">출력 장치</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-box">👤 사용자</span>
+          </div>
+          <p class="pyr-cap" style="margin-top:0.75rem">입력은 CPU로, 처리 결과는 출력으로 — I/O가 컴퓨터를 살아 있게 해요</p>
+        </div>
+        <div class="one-line">입출력 장치는 CPU·주기억과 바깥 세계를 연결하는 다리입니다.</div>
+        <div class="block-quiz" data-quiz-group="s0">
+          <h3>✅ 4단원 복습 퀴즈</h3>
+          <div class="quiz-item" data-answer="1">
+            <p>Q. CPU가 지금 실행 중인 프로그램과 데이터를 두는 곳은?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">보조기억 (HDD)</button>
+              <button type="button" class="quiz-opt" data-val="1">주기억 (RAM)</button>
+              <button type="button" class="quiz-opt" data-val="2">입력 장치</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §1 입출력 장치 -->
+<section id="s1" class="accordion-panel alt">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-s1">
+    <div class="accordion-head">
+      <span class="section-label">§1</span>
+      <h2>입출력 장치</h2>
+      <p class="accordion-teaser">조용한 천재 vs 소통하는 천재</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-s1">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="block-def">
+          <h3>📖 개념의 정의</h3>
+          <p><strong>입출력(I/O) 장치</strong>는 컴퓨터와 <strong>외부 세계</strong> 사이에서 데이터를 주고받는 장치예요.</p>
+          <ul class="content-list">
+            <li><strong>입력 장치</strong>: 외부 → 컴퓨터 (키보드, 마우스, 스캐너, 마이크…)</li>
+            <li><strong>출력 장치</strong>: 컴퓨터 → 외부 (모니터, 프린터, 스피커…)</li>
+            <li><strong>양방향</strong>: 입·출력 모두 (터치스크린, 네트워크 카드…)</li>
+          </ul>
+        </div>
+        <div class="block-analogy">
+          <h3>🧠 쉬운 비유 — 조용한 천재 vs 소통하는 천재</h3>
+          <p>CPU는 <strong>조용한 천재</strong>—혼자 계산은 잘하지만 밖과 대화는 못 해요. <strong>입출력 장치</strong>는 <strong>소통하는 천재</strong>—사람의 말(입력)을 듣고, 결과(출력)를 보여 줘요. 둘이 합쳐져야 비로소 쓸모 있는 컴퓨터!</p>
+        </div>
+        <div class="viz">
+          <div class="viz-title">I/O 데이터 흐름</div>
+          <div class="flow-io">
+            <span class="flow-box input">⌨️ 입력</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-box cpu">CPU 처리</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-box mem">💾 주기억</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-box output">🖥️ 출력</span>
+          </div>
+        </div>
+        <table class="simple">
+          <thead><tr><th>장치</th><th>종류</th><th>역할</th></tr></thead>
+          <tbody>
+            <tr><td>⌨️ 키보드</td><td>입력</td><td>문자·명령 입력</td></tr>
+            <tr><td>🖱️ 마우스</td><td>입력</td><td>위치·클릭 입력</td></tr>
+            <tr><td>🖥️ 모니터</td><td>출력</td><td>화면 표시</td></tr>
+            <tr><td>🔊 스피커</td><td>출력</td><td>소리 출력</td></tr>
+            <tr><td>📱 터치스크린</td><td>양방향</td><td>터치 입력 + 화면 출력</td></tr>
+            <tr><td>🌐 NIC</td><td>양방향</td><td>네트워크 송수신</td></tr>
+          </tbody>
+        </table>
+        <div class="device-cards">
+          <div class="device-card"><span class="icon">⌨️</span>키보드<span class="tag in">입력</span></div>
+          <div class="device-card"><span class="icon">🖨️</span>프린터<span class="tag out">출력</span></div>
+          <div class="device-card"><span class="icon">📷</span>웹캠<span class="tag in">입력</span></div>
+          <div class="device-card"><span class="icon">🔊</span>스피커<span class="tag out">출력</span></div>
+        </div>
+        <div class="one-line">입력은 ‘듣기’, 출력은 ‘말하기’—CPU는 그 사이에서 생각합니다.</div>
+        <div class="checkpoint-box" data-checkpoint="cp_s1">
+          <h4>✋ 선생님 확인용 — §1 소감 (20자 이상)</h4>
+          <textarea id="cp_s1" placeholder="예: 스피커는 출력 장치이고, 키보드는 입력 장치라는 걸 이해했어요."></textarea>
+          <p class="checkpoint-done" id="cp_s1_done"></p>
+        </div>
+        <div class="block-quiz" data-quiz-group="s1">
+          <h3>✅ 확인 퀴즈</h3>
+          <div class="quiz-item" data-answer="1">
+            <p>Q. 스피커는 어떤 장치?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">입력 장치</button>
+              <button type="button" class="quiz-opt" data-val="1">출력 장치</button>
+              <button type="button" class="quiz-opt" data-val="2">주기억 장치</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §2 장치 컨트롤러 -->
+<section id="s2" class="accordion-panel">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-s2">
+    <div class="accordion-head">
+      <span class="section-label">§2</span>
+      <h2>장치 컨트롤러</h2>
+      <p class="accordion-teaser">유엔 통역사</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-s2">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="block-def">
+          <h3>📖 개념의 정의</h3>
+          <p><strong>장치 컨트롤러(Device Controller)</strong>는 CPU·주기억과 입출력 장치 사이에서 <strong>신호를 변환·조절</strong>하는 작은 컴퓨터(칩)예요.</p>
+          <ul class="content-list">
+            <li>장치마다 속도·형식이 달라 CPU가 직접 다루기 어려움</li>
+            <li>컨트롤러가 <strong>버퍼·오류 검사·데이터 변환</strong> 담당</li>
+            <li>CPU는 컨트롤러에 <strong>명령</strong>만 보내고 결과를 받음</li>
+          </ul>
+        </div>
+        <div class="block-analogy">
+          <h3>🌍 쉬운 비유 — 유엔 통역사</h3>
+          <p>CPU(한국어)와 프린터(프린터어)는 말이 통하지 않아요. <strong>장치 컨트롤러</strong>는 <strong>유엔 통역사</strong>—CPU의 명령을 장치가 이해하는 신호로 바꾸고, 장치 상태를 CPU에게 알려 줘요.</p>
+        </div>
+        <div class="viz">
+          <div class="viz-title">장치 컨트롤러 구조</div>
+          <div class="controller-viz">
+            <div class="ctrl-box cpu">CPU</div>
+            <span class="ctrl-arrow">↔</span>
+            <div class="ctrl-box highlight">장치<br>컨트롤러</div>
+            <span class="ctrl-arrow">↔</span>
+            <div class="ctrl-box">I/O<br>장치</div>
+          </div>
+          <div class="reg-row">
+            <span class="reg-chip">데이터 레지스터</span>
+            <span class="reg-chip">상태 레지스터</span>
+            <span class="reg-chip">제어 레지스터</span>
+          </div>
+          <p class="pyr-cap" style="margin-top:0.75rem">3개 레지스터: 데이터(값) · 상태(준비?) · 제어(명령)</p>
+        </div>
+        <table class="simple">
+          <thead><tr><th>레지스터</th><th>역할</th></tr></thead>
+          <tbody>
+            <tr><td><strong>데이터 레지스터</strong></td><td>CPU ↔ 장치 사이 데이터 임시 저장</td></tr>
+            <tr><td><strong>상태 레지스터</strong></td><td>장치 준비·바쁨·오류 상태 표시</td></tr>
+            <tr><td><strong>제어 레지스터</strong></td><td>CPU가 장치에 내리는 명령 저장</td></tr>
+          </tbody>
+        </table>
+        <div class="one-line">컨트롤러 = CPU와 장치 사이의 ‘통역사 + 비서’.</div>
+        <details class="advanced">
+          <summary>✋ (선택) §2 소감 — 건너뛰어도 제출 가능</summary>
+          <div class="checkpoint-box" style="margin-top:0.75rem;border-style:dashed">
+            <textarea id="cp_s2" placeholder="예: 3개 레지스터 역할을 적어 보세요. (선택)"></textarea>
+          </div>
+        </details>
+        <div class="block-quiz" data-quiz-group="s2">
+          <h3>✅ 확인 퀴즈</h3>
+          <div class="quiz-item" data-answer="2">
+            <p>Q. 장치가 준비됐는지 알려 주는 레지스터는?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">데이터 레지스터</button>
+              <button type="button" class="quiz-opt" data-val="1">제어 레지스터</button>
+              <button type="button" class="quiz-opt" data-val="2">상태 레지스터</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §3 폴링 -->
+<section id="s3" class="accordion-panel alt">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-s3">
+    <div class="accordion-head">
+      <span class="section-label">§3</span>
+      <h2>폴링 (Programmed I/O)</h2>
+      <p class="accordion-teaser">택배 문 앞 노크</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-s3">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="block-def">
+          <h3>📖 개념의 정의</h3>
+          <p><strong>폴링(Polling)</strong>은 CPU가 입출력 장치의 <strong>상태 레지스터를 반복 확인</strong>하며 “준비됐어?”를 계속 묻는 <strong>프로그램 입출력</strong> 방식이에요.</p>
+          <ul class="content-list">
+            <li>장치가 느리면 CPU는 <strong>기다리며 낭비</strong> (busy waiting)</li>
+            <li>구현은 단순하지만 CPU 사용률 ↓</li>
+          </ul>
+        </div>
+        <div class="block-analogy">
+          <h3>📦 쉬운 비유 — 택배 문 앞 노크</h3>
+          <p>택배를 기다리며 <strong>1분마다 문을 두드리는</strong> 것과 같아요. “왔어?” “아직…” — CPU가 다른 일을 못 하고 <strong>계속 확인만</strong> 해요.</p>
+        </div>
+        <div class="sim-box">
+          <p style="font-size:0.88rem;font-weight:700;margin-bottom:0.5rem">🎮 폴링 시뮬레이터</p>
+          <p style="font-size:0.82rem;color:var(--text-muted)">버튼을 눌러 10회 폴링을 실행해 보세요. 장치가 준비될 때까지 CPU는 낭비됩니다.</p>
+          <button type="button" class="btn-lab" onclick="pollingSimRun()">폴링 10회 실행</button>
+          <p class="sim-stat" id="pollStat">CPU 낭비: 0%</p>
+          <div class="sim-meter"><div class="sim-meter-fill" id="pollMeter" style="width:0%"></div></div>
+          <p id="pollLog" style="font-size:0.8rem;color:var(--text-muted);margin-top:0.35rem"></p>
+        </div>
+        <div class="one-line">폴링 = CPU가 직접 계속 “됐어?” 확인 — 단순하지만 비효율.</div>
+        <div class="block-quiz" data-quiz-group="s3">
+          <h3>✅ 확인 퀴즈</h3>
+          <div class="quiz-item" data-answer="0">
+            <p>Q. 폴링 방식의 가장 큰 단점은?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">CPU가 다른 일을 못 하고 대기</button>
+              <button type="button" class="quiz-opt" data-val="1">하드웨어가 너무 비쌈</button>
+              <button type="button" class="quiz-opt" data-val="2">인터넷이 필요함</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §4 인터럽트 -->
+<section id="s4" class="accordion-panel">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-s4">
+    <div class="accordion-head">
+      <span class="section-label">§4 ★핵심</span>
+      <h2>인터럽트 (Interrupt-driven I/O)</h2>
+      <p class="accordion-teaser">식당 진동벨</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-s4">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="block-def">
+          <h3>📖 개념의 정의</h3>
+          <p><strong>인터럽트(Interrupt)</strong>는 입출력 장치가 작업을 끝내면 CPU에게 <strong>“나 준비됐어!”</strong> 신호를 보내 CPU가 <strong>그때만</strong> 처리하는 방식이에요.</p>
+          <ul class="content-list">
+            <li>CPU는 평소 다른 프로그램 실행 → 효율 ↑</li>
+            <li>인터럽트 발생 시 <strong>ISR(인터럽트 서비스 루틴)</strong> 실행</li>
+            <li>처리 후 원래 작업으로 <strong>복귀</strong></li>
+          </ul>
+        </div>
+        <div class="block-analogy">
+          <h3>🍽️ 쉬운 비유 — 식당 진동벨</h3>
+          <p>손님(CPU)은 대화(다른 프로그램)를 하다가, <strong>진동벨(인터럽트)</strong>이 울리면 그때만 주방(장치)에 가요. 문 앞에서 계속 기다리지(폴링) 않아도 됩니다!</p>
+        </div>
+        <div class="viz">
+          <div class="viz-title">인터럽트 처리 4단계</div>
+          <div class="io-steps">
+            <div class="io-step"><span class="io-num">1</span>장치 작업 완료 → 인터럽트 요청</div>
+            <div class="io-step"><span class="io-num">2</span>CPU: 현재 작업 상태 저장</div>
+            <div class="io-step"><span class="io-num">3</span>ISR 실행 → 데이터 처리</div>
+            <div class="io-step"><span class="io-num">4</span>저장된 상태 복원 → 원래 작업 재개</div>
+          </div>
+        </div>
+        <div class="sim-box">
+          <p style="font-size:0.88rem;font-weight:700;margin-bottom:0.5rem">🔔 인터럽트 시뮬레이터</p>
+          <p style="font-size:0.82rem;color:var(--text-muted)">CPU가 다른 일을 하다가 장치가 인터럽트를 보냅니다.</p>
+          <button type="button" class="btn-lab" onclick="interruptSimRun()">인터럽트 1회 처리</button>
+          <p id="intrLog" style="font-size:0.82rem;margin-top:0.5rem;color:var(--primary-dark);font-weight:600"></p>
+        </div>
+        <div class="one-line">인터럽트 = “필요할 때만 불러 주세요” — CPU 낭비를 줄입니다.</div>
+        <div class="checkpoint-box" data-checkpoint="cp_s4">
+          <h4>✋ 선생님 확인용 — 인터럽트 vs 폴링 (20자 이상)</h4>
+          <textarea id="cp_s4" placeholder="예: 폴링은 CPU가 계속 확인하지만, 인터럽트는 장치가 준비되면 알려 줘요."></textarea>
+          <p class="checkpoint-done" id="cp_s4_done"></p>
+        </div>
+        <div class="block-quiz" data-quiz-group="s4">
+          <h3>✅ 확인 퀴즈</h3>
+          <div class="quiz-item" data-answer="1">
+            <p>Q. 인터럽트가 발생하면 CPU가 먼저 실행하는 것?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">운영체제 전체</button>
+              <button type="button" class="quiz-opt" data-val="1">ISR (인터럽트 서비스 루틴)</button>
+              <button type="button" class="quiz-opt" data-val="2">바이러스 검사</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+          <div class="quiz-item" data-answer="2">
+            <p>Q. 폴링보다 인터럽트가 유리한 이유?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">하드웨어가 더 저렴</button>
+              <button type="button" class="quiz-opt" data-val="1">인터넷 속도 향상</button>
+              <button type="button" class="quiz-opt" data-val="2">CPU가 대기하지 않고 다른 일 가능</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §5 DMA -->
+<section id="s5" class="accordion-panel alt">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-s5">
+    <div class="accordion-head">
+      <span class="section-label">§5</span>
+      <h2>DMA (Direct Memory Access)</h2>
+      <p class="accordion-teaser">교수님과 조교</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-s5">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="block-def">
+          <h3>📖 개념의 정의</h3>
+          <p><strong>DMA</strong>는 CPU 없이 <strong>DMA 컨트롤러</strong>가 주기억과 I/O 장치 사이에서 데이터를 <strong>직접</strong> 옮기는 방식이에요.</p>
+          <ul class="content-list">
+            <li>대용량 전송(디스크·네트워크)에 유리</li>
+            <li>전송 중 CPU는 <strong>다른 프로그램</strong> 실행 가능</li>
+            <li>완료 시 인터럽트로 CPU에 알림</li>
+          </ul>
+        </div>
+        <div class="block-analogy">
+          <h3>🎓 쉬운 비유 — 교수님과 조교</h3>
+          <p>교수님(CPU)이 1000장 서류를 직접 옮기면(폴링/인터럽트) 강의를 못 해요. <strong>조교(DMA)</strong>에게 “이 서류 창고(주기억)로 옮겨!” 하면 교수님은 수업(다른 프로그램)을 계속할 수 있어요.</p>
+        </div>
+        
+        <table class="simple">
+          <thead><tr><th>방식</th><th>CPU 역할</th><th>효율</th><th>적합한 경우</th></tr></thead>
+          <tbody>
+            <tr><td><strong>폴링</strong></td><td>계속 확인 + 전송</td><td>낮음</td><td>간단·소량</td></tr>
+            <tr><td><strong>인터럽트</strong></td><td>바이트마다 CPU 개입</td><td>중간</td><td>중간 용량</td></tr>
+            <tr><td><strong>DMA</strong></td><td>시작·완료만</td><td>높음</td><td>대용량 전송</td></tr>
+          </tbody>
+        </table>
+        <div class="sim-box">
+          <p style="font-size:0.88rem;font-weight:700;margin-bottom:0.5rem">📦 DMA 시뮬레이터</p>
+          <button type="button" class="btn-lab" onclick="dmaSimRun()">512바이트 DMA 전송</button>
+          <p class="sim-stat" id="dmaStat">CPU 개입: —</p>
+          <div class="sim-meter"><div class="sim-meter-fill" id="dmaMeter" style="width:0%"></div></div>
+          <p id="dmaLog" style="font-size:0.8rem;color:var(--text-muted);margin-top:0.35rem"></p>
+        </div>
+        <div class="one-line">DMA = CPU 대신 조교가 대량 데이터를 직접 옮깁니다.</div>
+        <div class="block-quiz" data-quiz-group="s5">
+          <h3>✅ 확인 퀴즈</h3>
+          <div class="quiz-item" data-answer="2">
+            <p>Q. DMA의 가장 큰 장점?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">CPU가 모든 바이트를 직접 옮김</button>
+              <button type="button" class="quiz-opt" data-val="1">인터넷 속도 향상</button>
+              <button type="button" class="quiz-opt" data-val="2">CPU 없이 주기억↔장치 직접 전송</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+          <div class="quiz-item" data-answer="1">
+            <p>Q. 대용량 디스크 복사에 가장 적합한 방식?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">폴링</button>
+              <button type="button" class="quiz-opt" data-val="1">DMA</button>
+              <button type="button" class="quiz-opt" data-val="2">수동 입력</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §6 버스 & I/O 주소 -->
+<section id="s6" class="accordion-panel">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-s6">
+    <div class="accordion-head">
+      <span class="section-label">§6</span>
+      <h2>버스 &amp; I/O 주소</h2>
+      <p class="accordion-teaser">학교 복도와 교실 번호</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-s6">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="block-def">
+          <h3>📖 개념의 정의</h3>
+          <p><strong>버스(Bus)</strong>는 CPU·주기억·I/O 장치를 연결하는 <strong>공유 통로</strong>예요.</p>
+          <ul class="content-list">
+            <li><strong>데이터 버스</strong>: 실제 데이터 (양방향)</li>
+            <li><strong>주소 버스</strong>: 어디로 갈지 주소 (CPU → 장치)</li>
+            <li><strong>제어 버스</strong>: 읽기/쓰기·인터럽트 신호</li>
+          </ul>
+        </div>
+        <div class="block-analogy">
+          <h3>🏫 쉬운 비유 — 학교 복도</h3>
+          <p>교실(CPU, RAM, I/O)마다 문이 있지만, <strong>복도(버스)</strong>는 하나! 한 번에 한 대만 복도를 쓸 수 있어요. <strong>교실 번호(주소)</strong>로 어디로 갈지 정합니다.</p>
+        </div>
+        <div class="viz">
+          <div class="viz-title">3종류 버스 + 연결</div>
+          <div class="bus-types">
+            <div class="bus-type-item"><span class="bus-type-bar data"></span><strong>데이터 버스</strong> — 0과 1 실어 나름</div>
+            <div class="bus-type-item"><span class="bus-type-bar addr"></span><strong>주소 버스</strong> — 목적지 번호</div>
+            <div class="bus-type-item"><span class="bus-type-bar ctrl"></span><strong>제어 버스</strong> — 읽기/쓰기·인터럽트</div>
+          </div>
+          <div class="bus-diagram">
+            <div class="bus-nodes">
+              <div class="bus-node">CPU</div>
+              <div class="bus-node">주기억</div>
+              <div class="bus-node">I/O<br>컨트롤러</div>
+              <div class="bus-node">I/O<br>장치</div>
+            </div>
+            <div class="bus-line"></div>
+            <p class="pyr-cap">공유 버스 — 동시에 한 마스터만 사용</p>
+          </div>
+        </div>
+        <table class="simple">
+          <thead><tr><th>방식</th><th>설명</th><th>특징</th></tr></thead>
+          <tbody>
+            <tr><td><strong>메모리 매핑 I/O</strong></td><td>I/O도 주기억 주소처럼 접근</td><td>명령어 통일, 주소 공간 사용</td></tr>
+            <tr><td><strong>독립(격리) I/O</strong></td><td>I/O 전용 주소·명령 (IN/OUT)</td><td>주기억과 주소 분리</td></tr>
+          </tbody>
+        </table>
+        <div class="one-line">버스 = 공유 복도, I/O 주소 = 장치를 찾는 교실 번호.</div>
+        <div class="block-quiz" data-quiz-group="s6">
+          <h3>✅ 확인 퀴즈</h3>
+          <div class="quiz-item" data-answer="1">
+            <p>Q. 실제 데이터(0·1)를 실어 나르는 버스?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">주소 버스</button>
+              <button type="button" class="quiz-opt" data-val="1">데이터 버스</button>
+              <button type="button" class="quiz-opt" data-val="2">전원 버스</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+          <div class="quiz-item" data-answer="0">
+            <p>Q. I/O 장치를 주기억 주소처럼 접근하는 방식?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">메모리 매핑 I/O</button>
+              <button type="button" class="quiz-opt" data-val="1">독립(격리) I/O</button>
+              <button type="button" class="quiz-opt" data-val="2">폴링 I/O</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- review -->
+<section id="review" class="accordion-panel alt">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-review">
+    <div class="accordion-head">
+      <span class="section-label">REVIEW</span>
+      <h2>🔄 종합 복습</h2>
+      <p class="accordion-teaser">상황 → I/O 방식 맞히기</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-review">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="block-def">
+          <h3>📋 상황별 I/O 방식</h3>
+          <p style="font-size:0.92rem;color:var(--text-muted)">아래 5문항에서 상황에 맞는 입출력 방식을 고르세요.</p>
+        </div>
+        <div class="block-quiz" data-quiz-group="review">
+          <h3>✅ 종합 퀴즈</h3>
+          <div class="quiz-item" data-answer="0">
+            <p>Q1. CPU가 1초마다 프린터 상태를 직접 확인한다 → ?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">폴링</button>
+              <button type="button" class="quiz-opt" data-val="1">DMA</button>
+              <button type="button" class="quiz-opt" data-val="2">메모리 매핑</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+          <div class="quiz-item" data-answer="1">
+            <p>Q2. 키보드 입력 시 CPU가 ISR을 실행한다 → ?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">폴링</button>
+              <button type="button" class="quiz-opt" data-val="1">인터럽트</button>
+              <button type="button" class="quiz-opt" data-val="2">버스</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+          <div class="quiz-item" data-answer="2">
+            <p>Q3. 1GB 파일을 디스크에서 RAM으로 복사, CPU는 다른 프로그램 실행 → ?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">폴링</button>
+              <button type="button" class="quiz-opt" data-val="1">폴링+인터럽트만</button>
+              <button type="button" class="quiz-opt" data-val="2">DMA</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+          <div class="quiz-item" data-answer="0">
+            <p>Q4. CPU와 프린터 사이 신호를 변환하는 장치 → ?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">장치 컨트롤러</button>
+              <button type="button" class="quiz-opt" data-val="1">데이터 버스</button>
+              <button type="button" class="quiz-opt" data-val="2">캐시</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+          <div class="quiz-item" data-answer="1">
+            <p>Q5. 목적지 장치 번호를 실어 보내는 버스 → ?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="0">데이터 버스</button>
+              <button type="button" class="quiz-opt" data-val="1">주소 버스</button>
+              <button type="button" class="quiz-opt" data-val="2">제어 버스</button>
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- lab -->
+<section id="lab" class="accordion-panel">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-lab">
+    <div class="accordion-head">
+      <span class="section-label">LAB</span>
+      <h2>🔬 실습 연구소</h2>
+      <p class="accordion-teaser">I/O 방식 비교·버스·장치 분류</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-lab">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:1rem">교과서 실습을 웹에서 직접 해 볼 수 있어요.</p>
+        <div class="block-lab">
+          <div class="lab-tabs" role="tablist">
+            <button type="button" class="lab-tab is-active" data-lab="io-compare">① I/O 방식 비교</button>
+            <button type="button" class="lab-tab" data-lab="bus-sim">② 버스 경합</button>
+            <button type="button" class="lab-tab" data-lab="device-sort">③ 장치 분류</button>
+          </div>
+          <div id="lab-io-compare" class="lab-panel is-active">
+            <h3>1000바이트 전송 — CPU 사이클 비교</h3>
+            <p class="lab-desc">폴링·인터럽트·DMA 방식으로 1000바이트를 옮길 때 CPU가 쓰는 사이클(가정)을 비교해요.</p>
+            <button type="button" class="btn-lab" onclick="ioCompareRun()">1000바이트 비교 실행</button>
+            <div class="compare-bars">
+              <div class="compare-bar-row"><span class="compare-bar-label">폴링</span><div class="compare-bar-track"><div class="compare-bar-fill poll" id="barPoll" style="width:0%"></div></div></div>
+              <div class="compare-bar-row"><span class="compare-bar-label">인터럽트</span><div class="compare-bar-track"><div class="compare-bar-fill intr" id="barIntr" style="width:0%"></div></div></div>
+              <div class="compare-bar-row"><span class="compare-bar-label">DMA</span><div class="compare-bar-track"><div class="compare-bar-fill dma" id="barDma" style="width:0%"></div></div></div>
+            </div>
+            <p id="ioCompareResult" style="font-size:0.85rem;font-weight:600;color:var(--primary-dark)"></p>
+          </div>
+          <div id="lab-bus-sim" class="lab-panel">
+            <h3>CPU vs DMA 버스 요청</h3>
+            <p class="lab-desc">CPU와 DMA가 버스를 놓고 경합할 때 순서를 애니메이션으로 확인해요.</p>
+            <div class="bus-diagram">
+              <div class="bus-nodes">
+                <div class="bus-node" id="busCpu">CPU</div>
+                <div class="bus-node" id="busDma">DMA</div>
+                <div class="bus-node" id="busMem">주기억</div>
+                <div class="bus-node" id="busIo">I/O</div>
+              </div>
+              <div class="bus-line"></div>
+            </div>
+            <div class="lab-row">
+              <button type="button" class="btn-lab" onclick="busSimStep()">다음 단계 ▶</button>
+              <button type="button" class="btn-lab secondary" onclick="busSimAuto()">자동 재생</button>
+            </div>
+            <p id="busSimLog" style="font-size:0.85rem;font-weight:600;color:var(--primary-dark)"></p>
+          </div>
+          <div id="lab-device-sort" class="lab-panel">
+            <h3>입·출력 장치 분류</h3>
+            <p class="lab-desc">분류 버튼(입력/출력/양방향)을 고른 뒤 장치를 클릭하세요. 6개 이상 분류하면 미션 완료!</p>
+            <div class="sort-buckets">
+              <button type="button" class="sort-bucket is-active" data-bucket="in" onclick="sortPickBucket('in')">입력</button>
+              <button type="button" class="sort-bucket" data-bucket="out" onclick="sortPickBucket('out')">출력</button>
+              <button type="button" class="sort-bucket" data-bucket="both" onclick="sortPickBucket('both')">양방향</button>
+            </div>
+            <p class="sort-prompt" id="sortProgress">분류 0개</p>
+            <div class="sort-devices">
+              <button type="button" class="sort-btn" id="sort-kbd" onclick="deviceSortClick('kbd')">⌨️ 키보드</button>
+              <button type="button" class="sort-btn" id="sort-mon" onclick="deviceSortClick('mon')">🖥️ 모니터</button>
+              <button type="button" class="sort-btn" id="sort-prt" onclick="deviceSortClick('prt')">🖨️ 프린터</button>
+              <button type="button" class="sort-btn" id="sort-mic" onclick="deviceSortClick('mic')">🎤 마이크</button>
+              <button type="button" class="sort-btn" id="sort-spk" onclick="deviceSortClick('spk')">🔊 스피커</button>
+              <button type="button" class="sort-btn" id="sort-cam" onclick="deviceSortClick('cam')">📷 웹캠</button>
+              <button type="button" class="sort-btn" id="sort-touch" onclick="deviceSortClick('touch')">📱 터치스크린</button>
+              <button type="button" class="sort-btn" id="sort-nic" onclick="deviceSortClick('nic')">🌐 NIC</button>
+            </div>
+          </div>
+        </div>
+        <div class="checkpoint-box" data-checkpoint="cp_lab">
+          <h4>✋ 선생님 확인용 — 실습 소감 (30자 이상)</h4>
+          <textarea id="cp_lab" placeholder="예: DMA가 CPU 사이클을 가장 적게 썼고, 폴링은 낭비가 컸어요."></textarea>
+          <p class="checkpoint-done" id="cp_lab_done"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- submit -->
+<section id="submit" class="accordion-panel">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-submit">
+    <div class="accordion-head">
+      <span class="section-label">SUBMIT</span>
+      <h2>📤 선생님께 제출하기</h2>
+      <p class="accordion-teaser">미션 완료 후 학습 결과 전송</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-submit">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="block-submit">
+          <h3>학습 미션 체크리스트</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.5rem">아래 항목이 모두 ✅ 이어야 제출할 수 있어요.</p>
+          <ul class="mission-list" id="missionList"></ul>
+          <div class="reflect-field">
+            <label for="reflectSummary">오늘 배운 것 한 줄 요약 *</label>
+            <textarea id="reflectSummary" placeholder="예: 입출력은 폴링→인터럽트→DMA 순으로 CPU 낭비가 줄어듭니다."></textarea>
+          </div>
+          <div class="reflect-field">
+            <label for="reflectQuestion">가장 어려웠던 개념 &amp; 이해한 점</label>
+            <textarea id="reflectQuestion" placeholder="예: DMA와 인터럽트 차이가 헷갈렸는데, 조교 비유가 도움이 됐어요."></textarea>
+          </div>
+          <button type="button" class="btn-submit-teacher" id="btnSubmitTeacher" disabled>선생님께 제출하기</button>
+          <p class="submit-status" id="submitStatus" aria-live="polite"></p>
+          <iframe name="googleSubmitFrame" id="googleSubmitFrame" title="제출" style="position:absolute;width:0;height:0;border:0;visibility:hidden" tabindex="-1"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- end -->
+<section id="end" class="accordion-panel alt">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-end">
+    <div class="accordion-head">
+      <span class="section-label">FINISH</span>
+      <h2>마무리 — I/O 진화와 사고 실험</h2>
+      <p class="accordion-teaser">폴링에서 DMA까지</p>
+    </div>
+    <span class="accordion-icon">▼</span>
+  </button>
+  <div class="accordion-body" id="body-end">
+    <div class="accordion-body-inner">
+      <div class="container">
+        <div class="summary-card">
+          <p>입출력은 CPU와 세상을 잇는 다리 — 폴링·인터럽트·DMA로 점점 효율적으로 진화했습니다.</p>
+        </div>
+        <div class="viz">
+          <div class="viz-title">I/O 방식 진화 피라미드 (효율 ↑)</div>
+          <div class="pyramid">
+            <div class="pyr-level l1">DMA — CPU 개입 최소</div>
+            <div class="pyr-level l2">인터럽트 — 필요할 때만</div>
+            <div class="pyr-level l3">폴링 — CPU가 계속 확인</div>
+          </div>
+          <p class="pyr-cap">위로 갈수록 CPU 낭비 ↓, 하드웨어 복잡도 ↑</p>
+        </div>
+        <div class="think-cards">
+          <div class="think-card">
+            <h4>🔗 4단원 연결</h4>
+            <p>4단원 <strong>주기억</strong>에 게임 데이터가 있는데, SSD(보조기억)에서 RAM으로 옮길 때 어떤 I/O 방식이 쓰일까요?</p>
+            <details><summary>힌트 보기</summary><p style="margin-top:0.5rem;font-size:0.88rem;color:var(--text-muted)">대용량이면 <strong>DMA</strong> + 완료 시 인터럽트!</p></details>
+          </div>
+          <div class="think-card">
+            <h4>⌨️ 키보드와 CPU</h4>
+            <p>키보드 입력은 폴링 vs 인터럽트 중 어느 쪽이 더 자연스러울까요? 왜?</p>
+            <details><summary>힌트 보기</summary><p style="margin-top:0.5rem;font-size:0.88rem;color:var(--text-muted)">입력은 <strong>뜻밖의 타이밍</strong> → <strong>인터럽트</strong>가 효율적!</p></details>
+          </div>
+          <div class="think-card">
+            <h4>🔮 6단원 예고</h4>
+            <p>운영체제(6단원)가 I/O를 관리한다면, 여러 프로그램이 동시에 프린터를 쓰려 할 때 누가 버스를 쓸지 정하는 건 누구일까요?</p>
+            <details><summary>힌트 보기</summary><p style="margin-top:0.5rem;font-size:0.88rem;color:var(--text-muted)"><strong>운영체제</strong>의 I/O 스케줄링!</p></details>
+          </div>
+        </div>
+        <div class="block-def">
+          <h3>📚 핵심 용어 카드 (클릭해서 뒤집기)</h3>
+          <div class="flip-grid">
+            <div class="flip-card"><div class="flip-inner"><div class="flip-front">입력 장치</div><div class="flip-back">외부→컴퓨터<br>키보드·마우스</div></div></div>
+            <div class="flip-card"><div class="flip-inner"><div class="flip-front">장치 컨트롤러</div><div class="flip-back">CPU↔장치<br>통역사</div></div></div>
+            <div class="flip-card"><div class="flip-inner"><div class="flip-front">폴링</div><div class="flip-back">CPU가 계속<br>상태 확인</div></div></div>
+            <div class="flip-card"><div class="flip-inner"><div class="flip-front">인터럽트</div><div class="flip-back">장치가 CPU<br>를 깨움</div></div></div>
+            <div class="flip-card"><div class="flip-inner"><div class="flip-front">DMA</div><div class="flip-back">CPU 없이<br>직접 전송</div></div></div>
+            <div class="flip-card"><div class="flip-inner"><div class="flip-front">버스</div><div class="flip-back">데이터·주소·<br>제어 통로</div></div></div>
+          </div>
+        </div>
+        <div class="one-line">CPU만으로는 세상과 소통 못 해 — I/O가 컴퓨터를 완성합니다.</div>
+        <p style="text-align:center;margin-top:1.5rem;font-size:1.1rem;font-weight:700;color:var(--primary-dark)">🎉 탐험 완료! 수고했어요!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p style="font-size:0.95rem;font-weight:600">컴퓨터 구조 5단원 · 입출력 장치</p>
+  <p style="margin-top:0.4rem;font-size:0.85rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;flex-wrap:wrap">
+    <span style="background:linear-gradient(135deg,#c2410c,#f97316);color:#fff;padding:0.2rem 0.7rem;border-radius:20px;font-size:0.8rem">🏫 조대부고 2학년</span>
+    <span style="background:linear-gradient(135deg,#ec4899,#f472b6);color:#fff;padding:0.2rem 0.7rem;border-radius:20px;font-size:0.8rem;letter-spacing:1px">💜 ptp</span>
+  </p>
+</footer>
+
+
+<script>
+(function () {
+  var GOOGLE_SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbzCS5Hdod0HNkDC4UWLN9glCu2FlvndpfQm-c94ozfWGgaiIYy2wrfSW1UGJCJJfMRufQ/exec';
+  var PANEL_IDS = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 'review', 'lab', 'submit', 'end'];
+  var MAIN_SECTIONS = ['s0', 's1', 's2', 's3', 's4', 's5', 's6'];
+  var completed = {};
+  var progress = { quizzes: {}, labs: {}, checkpoints: {} };
+
+  function markLab(id, extra) {
+    progress.labs[id] = Object.assign({ done: true, at: new Date().toISOString() }, extra || {});
+    updateMissionUI();
+  }
+
+  function countQuizzesAnswered() {
+    var n = 0;
+    Object.keys(progress.quizzes).forEach(function (k) { if (progress.quizzes[k].answered) n++; });
+    return n;
+  }
+
+  function countQuizzesCorrect() {
+    var n = 0;
+    Object.keys(progress.quizzes).forEach(function (k) { if (progress.quizzes[k].correct) n++; });
+    return n;
+  }
+
+  function getCheckpointText(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function deviceSortCount() {
+    return progress.labs.device_sort && progress.labs.device_sort.count ? progress.labs.device_sort.count : 0;
+  }
+
+  var MISSION_DEFS = [
+    { id: 'name', label: '이름 입력', test: function () { return !!(document.getElementById('studentName').value || '').trim(); } },
+    { id: 'quiz8', label: '퀴즈 8개 이상 풀기 (전체 ~12문항)', test: function () { return countQuizzesAnswered() >= 8; } },
+    { id: 'quiz6ok', label: '퀴즈 6개 이상 정답', test: function () { return countQuizzesCorrect() >= 6; } },
+    { id: 'cp_s1', label: '§1 소감 20자 이상', test: function () { return getCheckpointText('cp_s1').length >= 20; } },
+    { id: 'cp_s4', label: '§4 인터럽트 소감 20자 이상', test: function () { return getCheckpointText('cp_s4').length >= 20; } },
+    { id: 'cp_lab', label: '실습 소감 30자 이상', test: function () { return getCheckpointText('cp_lab').length >= 30; } },
+    { id: 'lab_io_compare', label: '입출력 방식 비교 실습 실행', test: function () { return progress.labs.io_compare && progress.labs.io_compare.done; } },
+    { id: 'lab_bus', label: '버스 경합 시뮬레이션 1회', test: function () { return progress.labs.bus_sim && progress.labs.bus_sim.done; } },
+    { id: 'lab_device', label: '장치 분류 6개 이상', test: function () { return deviceSortCount() >= 6; } },
+    { id: 'summary', label: '한 줄 요약 20자 이상', test: function () { return getCheckpointText('reflectSummary').length >= 20; } }
+  ];
+
+  function updateMissionUI() {
+    var list = document.getElementById('missionList');
+    if (!list) return;
+    var doneCount = 0;
+    list.innerHTML = '';
+    MISSION_DEFS.forEach(function (m) {
+      var ok = m.test();
+      if (ok) doneCount++;
+      var li = document.createElement('li');
+      li.className = ok ? 'done' : 'pending';
+      li.innerHTML = '<span class="mission-check">' + (ok ? '✓' : '') + '</span><span>' + m.label + '</span>';
+      list.appendChild(li);
+    });
+    var total = MISSION_DEFS.length;
+    var pct = Math.round((doneCount / total) * 100);
+    var mFill = document.getElementById('missionProgressFill');
+    var mText = document.getElementById('missionProgressText');
+    if (mFill) mFill.style.width = pct + '%';
+    if (mText) mText.textContent = doneCount + ' / ' + total + ' 완료';
+    ['cp_s1', 'cp_s4', 'cp_lab'].forEach(function (id) {
+      var el = document.getElementById(id + '_done');
+      var len = getCheckpointText(id).length;
+      var need = id === 'cp_lab' ? 30 : 20;
+      if (el) el.textContent = len >= need ? '✅ 글자 수 충족 (' + len + '자)' : '현재 ' + len + '자 / ' + need + '자 필요';
+    });
+    var btn = document.getElementById('btnSubmitTeacher');
+    if (btn) btn.disabled = doneCount < total;
+    var status = document.getElementById('submitStatus');
+    if (status && doneCount < total) {
+      status.textContent = '미션 ' + (total - doneCount) + '개 남았어요. 위 체크리스트를 채워 주세요!';
+      status.style.color = '#b45309';
+    }
+  }
+
+  function initCheckpointWatch() {
+    ['cp_s1', 'cp_s4', 'cp_lab', 'reflectSummary', 'reflectQuestion'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', updateMissionUI);
+    });
+    var nameEl = document.getElementById('studentName');
+    var classEl = document.getElementById('studentClass');
+    if (nameEl) {
+      nameEl.addEventListener('input', updateMissionUI);
+      try {
+        var saved = localStorage.getItem('cs5_studentName');
+        if (saved) nameEl.value = saved;
+      } catch (e) {}
+      nameEl.addEventListener('change', function () {
+        try { localStorage.setItem('cs5_studentName', nameEl.value); } catch (e) {}
+      });
+    }
+    if (classEl) {
+      try {
+        var sc = localStorage.getItem('cs5_studentClass');
+        if (sc) classEl.value = sc;
+      } catch (e) {}
+      classEl.addEventListener('change', function () {
+        try { localStorage.setItem('cs5_studentClass', classEl.value); } catch (e) {}
+      });
+    }
+  }
+
+  function assignQuizIds() {
+    document.querySelectorAll('.quiz-item').forEach(function (item, idx) {
+      if (!item.getAttribute('data-quiz-id')) item.setAttribute('data-quiz-id', 'q' + (idx + 1));
+    });
+  }
+
+  function collectSubmissionPayload() {
+    var quizExport = {};
+    Object.keys(progress.quizzes).forEach(function (k) { quizExport[k] = progress.quizzes[k]; });
+    return {
+      pageType: 'cs_5_io_unit',
+      studentName: (document.getElementById('studentName').value || '').trim(),
+      studentClass: (document.getElementById('studentClass').value || '').trim(),
+      quizzes: quizExport,
+      quizAnswered: countQuizzesAnswered(),
+      quizCorrect: countQuizzesCorrect(),
+      labs: progress.labs,
+      checkpoints: {
+        s1: getCheckpointText('cp_s1'),
+        s4: getCheckpointText('cp_s4'),
+        lab: getCheckpointText('cp_lab')
+      },
+      reflections: {
+        summary: getCheckpointText('reflectSummary'),
+        hardest: getCheckpointText('reflectQuestion')
+      },
+      ioLabStats: {
+        deviceSortCount: deviceSortCount(),
+        ioCompare: progress.labs.io_compare || null,
+        busSim: progress.labs.bus_sim || null
+      },
+      missionsCompleted: MISSION_DEFS.filter(function (m) { return m.test(); }).map(function (m) { return m.id; }),
+      submittedAt: new Date().toISOString(),
+      pageUrl: window.location.href
+    };
+  }
+
+  function isSubmitUrlConfigured() {
+    return GOOGLE_SUBMIT_URL && GOOGLE_SUBMIT_URL.indexOf('http') === 0;
+  }
+
+  var _submitWait = null;
+
+  function parseGoogleSubmitMessage(ev) {
+    var data = ev.data;
+    if (!data) return null;
+    if (typeof data === 'string') {
+      try { data = JSON.parse(data); } catch (e) { return null; }
+    }
+    if (data.type === 'googleSubmit' || typeof data.submitOk !== 'undefined') return data;
+    return null;
+  }
+
+  function installGoogleSubmitListener() {
+    if (window._submitListenerInstalled) return;
+    window._submitListenerInstalled = true;
+    window.addEventListener('message', function (ev) {
+      var data = parseGoogleSubmitMessage(ev);
+      if (!data || typeof data.submitOk === 'undefined') return;
+      if (!_submitWait) return;
+      var cb = _submitWait;
+      _submitWait = null;
+      clearTimeout(cb.timer);
+      if (data.submitOk) cb.onOk(data);
+      else cb.onFail(data);
+    });
+  }
+
+  function postPayloadToGoogle(payload, callbacks) {
+    installGoogleSubmitListener();
+    if (_submitWait) {
+      alert('이전 제출이 처리 중이에요. 잠시만 기다려 주세요.');
+      return false;
+    }
+    var json = JSON.stringify(payload);
+    if (json.length > 480000) {
+      alert('제출 데이터가 너무 커요. 입력 내용을 조금 줄인 뒤 다시 제출해 주세요.');
+      return false;
+    }
+    var timer = setTimeout(function () {
+      if (_submitWait) {
+        _submitWait = null;
+        if (callbacks.onTimeout) callbacks.onTimeout();
+      }
+    }, 45000);
+    _submitWait = { onOk: callbacks.onOk, onFail: callbacks.onFail, timer: timer };
+
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = GOOGLE_SUBMIT_URL;
+    form.target = 'googleSubmitFrame';
+    form.acceptCharset = 'UTF-8';
+    form.style.display = 'none';
+    var input = document.createElement('textarea');
+    input.name = 'payload';
+    input.value = json;
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+    setTimeout(function () {
+      if (form.parentNode) form.parentNode.removeChild(form);
+    }, 3000);
+    return true;
+  }
+
+  window.submitToTeacher = function () {
+    var statusEl = document.getElementById('submitStatus');
+    var btn = document.getElementById('btnSubmitTeacher');
+    if (!isSubmitUrlConfigured()) {
+      alert('제출 주소가 연결되지 않았어요. 선생님께 문의해 주세요.');
+      return;
+    }
+    var incomplete = MISSION_DEFS.filter(function (m) { return !m.test(); });
+    if (incomplete.length) {
+      alert('아직 미션이 ' + incomplete.length + '개 남았어요.\n체크리스트를 확인해 주세요!');
+      updateMissionUI();
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = '제출 중…'; }
+    if (statusEl) statusEl.textContent = '서버에 저장하는 중… (최대 45초)';
+
+    var payload = collectSubmissionPayload();
+    if (!postPayloadToGoogle(payload, {
+      onOk: function () {
+        if (btn) {
+          btn.textContent = '제출 완료 ✓';
+          setTimeout(function () {
+            btn.disabled = false;
+            btn.textContent = '선생님께 제출하기';
+            updateMissionUI();
+          }, 5000);
+        }
+        if (statusEl) {
+          statusEl.textContent = '제출 완료! 시트 「제출_통합」 탭을 확인하세요.';
+          statusEl.style.color = '#166534';
+        }
+        alert('제출 완료!\n이름: ' + payload.studentName + '\n퀴즈: ' + payload.quizCorrect + '/' + payload.quizAnswered);
+      },
+      onFail: function (res) {
+        if (btn) { btn.disabled = false; btn.textContent = '선생님께 제출하기'; }
+        if (statusEl) statusEl.textContent = '';
+        alert('저장 실패: ' + (res.error || '알 수 없음'));
+      },
+      onTimeout: function () {
+        if (btn) { btn.disabled = false; btn.textContent = '선생님께 제출하기'; }
+        if (statusEl) {
+          statusEl.textContent = '응답 확인이 늦었어요. 시트에 저장됐는지 확인해 주세요.';
+          statusEl.style.color = '#b45309';
+        }
+        alert('응답 확인이 늦어졌어요.\n저장은 이미 됐을 수 있어요 — 시트 「제출_통합」의 「상세내용」열을 확인해 주세요.');
+      }
+    })) {
+      if (btn) { btn.disabled = false; btn.textContent = '선생님께 제출하기'; }
+      if (statusEl) statusEl.textContent = '';
+      updateMissionUI();
+    }
+  };
+
+  function setPanelOpen(panel, open) {
+    if (!panel) return;
+    panel.classList.toggle('is-open', open);
+    var trigger = panel.querySelector('.accordion-trigger');
+    var bodyId = trigger && trigger.getAttribute('aria-controls');
+    var body = bodyId && document.getElementById(bodyId);
+    if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (body) body.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+
+  function syncNavActive() {
+    document.querySelectorAll('nav.main-nav a[data-panel]').forEach(function (a) {
+      var pid = a.getAttribute('data-panel');
+      var panel = document.getElementById(pid);
+      a.classList.toggle('is-active', panel && panel.classList.contains('is-open'));
+    });
+  }
+
+  function updateProgress() {
+    var n = MAIN_SECTIONS.filter(function (id) { return completed[id]; }).length;
+    var pct = (n / MAIN_SECTIONS.length) * 100;
+    var fill = document.getElementById('progressFill');
+    var text = document.getElementById('progressText');
+    if (fill) fill.style.width = pct + '%';
+    if (text) text.textContent = n + ' / 7 완료';
+  }
+
+  function markComplete(id) {
+    if (PANEL_IDS.indexOf(id) === -1) return;
+    completed[id] = true;
+    updateProgress();
+  }
+
+  window.openPanel = function (id, scroll) {
+    var panel = document.getElementById(id);
+    if (panel) setPanelOpen(panel, true);
+    syncNavActive();
+    if (scroll && panel) {
+      setTimeout(function () { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+    }
+  };
+
+  function initAccordion() {
+    document.querySelectorAll('.accordion-panel').forEach(function (panel) {
+      var id = panel.id;
+      if (id !== 's0') setPanelOpen(panel, false);
+      var trigger = panel.querySelector('.accordion-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', function () {
+        var isOpen = panel.classList.contains('is-open');
+        setPanelOpen(panel, !isOpen);
+        syncNavActive();
+        if (!isOpen) markComplete(id);
+      });
+    });
+    document.querySelectorAll('nav.main-nav a[data-panel]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = a.getAttribute('data-panel');
+        var panel = document.getElementById(id);
+        if (panel && !panel.classList.contains('is-open')) {
+          window.openPanel(id, true);
+          markComplete(id);
+        } else if (panel) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
+
+  function initQuizzes() {
+    assignQuizIds();
+    document.querySelectorAll('.quiz-item').forEach(function (item) {
+      var answer = item.getAttribute('data-answer');
+      var qid = item.getAttribute('data-quiz-id');
+      var feedback = item.querySelector('.quiz-feedback');
+      item.querySelectorAll('.quiz-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (item.classList.contains('answered')) return;
+          var val = btn.getAttribute('data-val');
+          var correct = val === answer;
+          item.querySelectorAll('.quiz-opt').forEach(function (b) {
+            b.disabled = true;
+            if (b.getAttribute('data-val') === answer) b.classList.add('correct');
+            else if (b === btn) b.classList.add('wrong');
+          });
+          item.classList.add('answered');
+          progress.quizzes[qid] = { answered: true, correct: correct, chosen: val, at: new Date().toISOString() };
+          updateMissionUI();
+          if (feedback) {
+            feedback.textContent = correct ? '🎉 정답! 제출 미션에 반영됐어요.' : '💡 틀렸어요. 위 내용을 다시 읽고 「다시 풀기」를 눌러 보세요.';
+            feedback.style.color = correct ? '#166534' : '#b45309';
+            if (!correct) {
+              var retry = document.createElement('button');
+              retry.type = 'button';
+              retry.className = 'quiz-opt';
+              retry.style.marginTop = '0.5rem';
+              retry.textContent = '다시 풀기';
+              retry.addEventListener('click', function () {
+                item.classList.remove('answered');
+                delete progress.quizzes[qid];
+                updateMissionUI();
+                item.querySelectorAll('.quiz-opt').forEach(function (b) {
+                  b.disabled = false;
+                  b.classList.remove('correct', 'wrong');
+                });
+                if (retry.parentNode) retry.parentNode.removeChild(retry);
+                feedback.textContent = '';
+                _scheduleSave();
+              });
+              feedback.appendChild(document.createElement('br'));
+              feedback.appendChild(retry);
+            }
+          }
+          _scheduleSave();
+          var panel = item.closest('.accordion-panel');
+          if (panel && panel.id) markComplete(panel.id);
+        });
+      });
+    });
+  }
+
+  window.pollingSimRun = function () {
+    var waste = 0;
+    var readyAt = Math.floor(Math.random() * 7) + 3;
+    var log = [];
+    for (var i = 1; i <= 10; i++) {
+      if (i < readyAt) { waste++; log.push(i + '회: 아직 준비 안 됨…'); }
+      else log.push(i + '회: 준비 완료! 데이터 전송');
+    }
+    var pct = Math.round((waste / 10) * 100);
+    document.getElementById('pollStat').textContent = 'CPU 낭비: ' + pct + '% (10회 중 ' + waste + '회 대기)';
+    document.getElementById('pollMeter').style.width = pct + '%';
+    document.getElementById('pollLog').textContent = log.join(' | ');
+  };
+
+  var intrCount = 0;
+  window.interruptSimRun = function () {
+    intrCount++;
+    var steps = ['CPU: 다른 프로그램 실행 중…', '🔔 키보드 인터럽트!', '→ ISR 실행: 키 입력 처리', '→ 원래 프로그램 복귀'];
+    document.getElementById('intrLog').textContent = steps.join(' → ');
+  };
+
+  window.dmaSimRun = function () {
+    var log = document.getElementById('dmaLog');
+    log.textContent = 'CPU: DMA에게 512바이트 전송 명령 → CPU는 다른 일 수행 → DMA: 주기억↔디스크 직접 전송 → 완료 인터럽트!';
+    document.getElementById('dmaMeter').style.width = '15%';
+    document.getElementById('dmaStat').textContent = 'CPU 개입: 약 15% (시작·완료만)';
+  };
+
+  window.ioCompareRun = function () {
+    var bytes = 1000;
+    var pollCycles = bytes * 100;
+    var intrCycles = bytes * 20 + 500;
+    var dmaCycles = 200;
+    var max = pollCycles;
+    document.getElementById('barPoll').style.width = '100%';
+    document.getElementById('barPoll').textContent = pollCycles.toLocaleString();
+    document.getElementById('barIntr').style.width = Math.round((intrCycles / max) * 100) + '%';
+    document.getElementById('barIntr').textContent = intrCycles.toLocaleString();
+    document.getElementById('barDma').style.width = Math.max(8, Math.round((dmaCycles / max) * 100)) + '%';
+    document.getElementById('barDma').textContent = dmaCycles.toLocaleString();
+    document.getElementById('ioCompareResult').textContent =
+      bytes + '바이트 전송 시 CPU 사이클(가정): 폴링 ' + pollCycles.toLocaleString() + ' > 인터럽트 ' + intrCycles.toLocaleString() + ' > DMA ' + dmaCycles.toLocaleString();
+    markLab('io_compare');
+  };
+
+  var busSimState = { step: 0, timer: null };
+  window.busSimStep = function () {
+    var nodes = ['busCpu', 'busDma', 'busMem', 'busIo'];
+    nodes.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('active');
+    });
+    var seq = [
+      { active: 'busCpu', msg: 'CPU: 버스 요청 → 주기억 읽기' },
+      { active: 'busDma', msg: 'DMA: 버스 요청 → 디스크 전송 (CPU 대기)' },
+      { active: 'busMem', msg: '주기억: 데이터 버스로 전송 중…' },
+      { active: 'busIo', msg: 'I/O 장치: DMA 전송 완료 → 인터럽트' }
+    ];
+    var s = seq[busSimState.step % seq.length];
+    document.getElementById(s.active).classList.add('active');
+    document.getElementById('busSimLog').textContent = s.msg;
+    busSimState.step++;
+    markLab('bus_sim');
+  };
+
+  window.busSimAuto = function () {
+    if (busSimState.timer) clearInterval(busSimState.timer);
+    busSimStep();
+    busSimState.timer = setInterval(busSimStep, 1200);
+  };
+
+  var sortBucket = 'in';
+  var sortDevices = [
+    { id: 'kbd', name: '⌨️ 키보드', ans: 'in' },
+    { id: 'mon', name: '🖥️ 모니터', ans: 'out' },
+    { id: 'prt', name: '🖨️ 프린터', ans: 'out' },
+    { id: 'mic', name: '🎤 마이크', ans: 'in' },
+    { id: 'spk', name: '🔊 스피커', ans: 'out' },
+    { id: 'cam', name: '📷 웹캠', ans: 'in' },
+    { id: 'touch', name: '📱 터치스크린', ans: 'both' },
+    { id: 'nic', name: '🌐 NIC', ans: 'both' }
+  ];
+  var sortDone = {};
+
+  window.sortPickBucket = function (bucket) {
+    sortBucket = bucket;
+    document.querySelectorAll('.sort-bucket').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-bucket') === bucket);
+    });
+  };
+
+  window.deviceSortClick = function (devId) {
+    var dev = sortDevices.find(function (d) { return d.id === devId; });
+    if (!dev || sortDone[devId]) return;
+    var btn = document.getElementById('sort-' + devId);
+    var ok = (sortBucket === dev.ans) || (dev.ans === 'both' && (sortBucket === 'in' || sortBucket === 'out'));
+    sortDone[devId] = { bucket: sortBucket, ok: ok };
+    btn.classList.add(sortBucket === 'in' ? 'sorted-in' : sortBucket === 'out' ? 'sorted-out' : 'sorted-both');
+    btn.disabled = true;
+    var count = Object.keys(sortDone).length;
+    var correct = Object.keys(sortDone).filter(function (k) { return sortDone[k].ok; }).length;
+    document.getElementById('sortProgress').textContent = '분류 ' + count + '개 (정답 ' + correct + '개)';
+    markLab('device_sort', { count: count, correct: correct });
+  };
+
+  function initLabTabs() {
+    document.querySelectorAll('.lab-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var id = tab.getAttribute('data-lab');
+        document.querySelectorAll('.lab-tab').forEach(function (t) { t.classList.remove('is-active'); });
+        document.querySelectorAll('.lab-panel').forEach(function (p) { p.classList.remove('is-active'); });
+        tab.classList.add('is-active');
+        var panel = document.getElementById('lab-' + id);
+        if (panel) panel.classList.add('is-active');
+      });
+    });
+  }
+
+  function initFlipCards() {
+    document.querySelectorAll('.flip-card').forEach(function (card) {
+      card.addEventListener('click', function () { card.classList.toggle('is-flipped'); });
+    });
+  }
+
+  var SAVE_KEY = 'cs5_save';
+  var _saveTimer = null;
+
+  function _collectSave() {
+    var textareas = {};
+    document.querySelectorAll('textarea').forEach(function (ta) {
+      if (ta.id && ta.value) textareas[ta.id] = ta.value;
+    });
+    var inputs = {};
+    document.querySelectorAll('input[type="text"],input[type="number"]').forEach(function (inp) {
+      if (inp.id && inp.value !== '' && inp.value !== inp.defaultValue) inputs[inp.id] = inp.value;
+    });
+    return {
+      v: 2,
+      ts: new Date().toISOString(),
+      studentName: (document.getElementById('studentName') || {}).value || '',
+      textareas: textareas,
+      inputs: inputs,
+      progress: JSON.parse(JSON.stringify(progress)),
+      completed: JSON.parse(JSON.stringify(completed)),
+      sortDone: sortDone
+    };
+  }
+
+  function _applySave(s) {
+    if (!s || s.v < 2) return false;
+    var nameEl = document.getElementById('studentName');
+    if (nameEl && s.studentName) nameEl.value = s.studentName;
+    Object.keys(s.textareas || {}).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.value = s.textareas[id];
+    });
+    Object.keys(s.inputs || {}).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.value = s.inputs[id];
+    });
+    if (s.progress) {
+      if (s.progress.quizzes) {
+        Object.keys(s.progress.quizzes).forEach(function (qid) {
+          var saved = s.progress.quizzes[qid];
+          if (!saved || !saved.answered) return;
+          progress.quizzes[qid] = saved;
+          var item = document.querySelector('[data-quiz-id="' + qid + '"]');
+          if (!item) return;
+          var answer = item.getAttribute('data-answer');
+          item.classList.add('answered');
+          item.querySelectorAll('.quiz-opt').forEach(function (b) {
+            b.disabled = true;
+            if (b.getAttribute('data-val') === answer) b.classList.add('correct');
+            else if (b.getAttribute('data-val') === saved.chosen) b.classList.add('wrong');
+          });
+        });
+      }
+      if (s.progress.labs) progress.labs = s.progress.labs;
+    }
+    if (s.completed) {
+      Object.keys(s.completed).forEach(function (id) {
+        if (s.completed[id]) completed[id] = true;
+      });
+    }
+    if (s.sortDone) sortDone = s.sortDone;
+    return true;
+  }
+
+  function _doSave() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(_collectSave()));
+      var el = document.getElementById('saveStatus');
+      if (el) { el.textContent = '✅ 저장됨 ' + new Date().toLocaleTimeString('ko-KR'); el.style.color = '#059669'; }
+    } catch (e) {}
+  }
+
+  function _scheduleSave() {
+    clearTimeout(_saveTimer);
+    _saveTimer = setTimeout(_doSave, 2000);
+    var el = document.getElementById('saveStatus');
+    if (el) { el.textContent = '저장 예약됨…'; el.style.color = '#b45309'; }
+  }
+
+  window._saveNow = function () { clearTimeout(_saveTimer); _doSave(); };
+
+  window._loadSave = function () {
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) { alert('저장된 데이터가 없어요.'); return; }
+      var s = JSON.parse(raw);
+      if (_applySave(s)) {
+        updateMissionUI();
+        updateProgress();
+        alert('✅ 불러오기 완료!\n저장 시각: ' + new Date(s.ts).toLocaleString('ko-KR'));
+      } else alert('저장 형식이 맞지 않아요.');
+    } catch (e) { alert('불러오기 실패: ' + e.message); }
+  };
+
+  function _hookAutoSave() {
+    document.querySelectorAll('textarea, input[type="text"], input[type="number"]').forEach(function (el) {
+      el.addEventListener('input', _scheduleSave);
+    });
+    var origMarkLab = markLab;
+    markLab = function () { origMarkLab.apply(this, arguments); _scheduleSave(); };
+    var origMarkComplete = markComplete;
+    markComplete = function () { origMarkComplete.apply(this, arguments); _scheduleSave(); };
+  }
+
+  function boot() {
+    initAccordion();
+    initQuizzes();
+    initLabTabs();
+    initCheckpointWatch();
+    initFlipCards();
+    sortPickBucket('in');
+    updateMissionUI();
+    markComplete('s0');
+    updateProgress();
+    syncNavActive();
+    installGoogleSubmitListener();
+    var subBtn = document.getElementById('btnSubmitTeacher');
+    if (subBtn) subBtn.addEventListener('click', submitToTeacher);
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (_applySave(s)) {
+          updateMissionUI();
+          updateProgress();
+          var el = document.getElementById('saveStatus');
+          if (el) {
+            el.textContent = '📂 이전 기록 복원됨 (' + new Date(s.ts).toLocaleTimeString('ko-KR') + ')';
+            el.style.color = '#059669';
+          }
+        }
+      }
+    } catch (e) {}
+    _hookAutoSave();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

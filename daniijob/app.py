@@ -26,6 +26,7 @@ DEFAULT_GOOGLE_SUBMIT_URL = (
 PAGES = {
     "📦 자료구조 프로젝트": "dbproject.html",
     "🧠 컴퓨터 구조 4단원": "cs_4.html",
+    "🔌 컴퓨터 구조 5단원": "cs_5.html",
 }
 
 RESIZE_JS = """
