@@ -1,0 +1,218 @@
+[
+  {
+    "id": "fig_01",
+    "file": "fig_01.png",
+    "caption": "Ⅴ-02. 출력 장치 · p.5",
+    "section": "s1",
+    "page": 5,
+    "source": "Ⅴ-02. 출력 장치.pdf"
+  },
+  {
+    "id": "fig_02",
+    "file": "fig_02.png",
+    "caption": "Ⅴ-02. 출력 장치 · p.8",
+    "section": "s1",
+    "page": 8,
+    "source": "Ⅴ-02. 출력 장치.pdf"
+  },
+  {
+    "id": "fig_03",
+    "file": "fig_03.png",
+    "caption": "바이오메트릭스",
+    "section": "s1",
+    "page": 9,
+    "source": "Ⅴ-01. 입력 장치.pdf"
+  },
+  {
+    "id": "fig_04",
+    "file": "fig_04.png",
+    "caption": "크게적층형과절삭형으로나눔.",
+    "section": "s1",
+    "page": 7,
+    "source": "Ⅴ-02. 출력 장치.pdf"
+  },
+  {
+    "id": "fig_05",
+    "file": "fig_05.png",
+    "caption": "HCI",
+    "section": "s1",
+    "page": 11,
+    "source": "Ⅴ-01. 입력 장치.pdf"
+  },
+  {
+    "id": "fig_06",
+    "file": "fig_06.png",
+    "caption": "Ⅴ-04. 인터페이스 · p.6",
+    "section": "s2",
+    "page": 6,
+    "source": "Ⅴ-04. 인터페이스.pdf"
+  },
+  {
+    "id": "fig_07",
+    "file": "fig_07.png",
+    "caption": "입출력모듈의조직",
+    "section": "s2",
+    "page": 12,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_08",
+    "file": "fig_08.png",
+    "caption": "입출력모듈의조직",
+    "section": "s2",
+    "page": 13,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_09",
+    "file": "fig_09.png",
+    "caption": "입출력모듈의연결",
+    "section": "s2",
+    "page": 15,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_10",
+    "file": "fig_10.png",
+    "caption": "입출력모듈의연결",
+    "section": "s2",
+    "page": 17,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_11",
+    "file": "fig_11.png",
+    "caption": "CPU가직접입출력장치를제어하는방식",
+    "section": "s3",
+    "page": 28,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_12",
+    "file": "fig_12.png",
+    "caption": "CPU가직접입출력장치를제어하는방식",
+    "section": "s3",
+    "page": 25,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_13",
+    "file": "fig_13.png",
+    "caption": "Ⅴ-03. 입출력 방식 · p.6",
+    "section": "s3",
+    "page": 6,
+    "source": "Ⅴ-03. 입출력 방식.pdf"
+  },
+  {
+    "id": "fig_14",
+    "file": "fig_14.png",
+    "caption": "CPU가직접입출력장치를제어하는방식",
+    "section": "s3",
+    "page": 26,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_15",
+    "file": "fig_15.png",
+    "caption": "프로그램에의한제어방법",
+    "section": "s3",
+    "page": 4,
+    "source": "Ⅴ-03. 입출력 방식.pdf"
+  },
+  {
+    "id": "fig_16",
+    "file": "fig_16.png",
+    "caption": "프로그램입출력방식과인터럽트구동입출력방식이있음.",
+    "section": "s4",
+    "page": 3,
+    "source": "Ⅴ-03. 입출력 방식.pdf"
+  },
+  {
+    "id": "fig_17",
+    "file": "fig_17.png",
+    "caption": "다수인터럽트선방식: CPU가우선순위가높은인터럽트선을선택하면된다.",
+    "section": "s4",
+    "page": 29,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_18",
+    "file": "fig_18.png",
+    "caption": "(a)의채널선택기는여러개의입출력모듈중하나를선택하여입출력을수행하며",
+    "section": "s5",
+    "page": 37,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_19",
+    "file": "fig_19.png",
+    "caption": "DMA 처리순서",
+    "section": "s5",
+    "page": 8,
+    "source": "Ⅴ-03. 입출력 방식.pdf"
+  },
+  {
+    "id": "fig_20",
+    "file": "fig_20.png",
+    "caption": "채널명령어",
+    "section": "s5",
+    "page": 9,
+    "source": "Ⅴ-03. 입출력 방식.pdf"
+  },
+  {
+    "id": "fig_21",
+    "file": "fig_21.png",
+    "caption": "직접기억장치액세스를이용한입출력제어방식",
+    "section": "s5",
+    "page": 32,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_22",
+    "file": "fig_22.png",
+    "caption": "직접기억장치액세스를이용한입출력제어방식",
+    "section": "s5",
+    "page": 31,
+    "source": "ch10_입력과 출력.pdf"
+  },
+  {
+    "id": "fig_23",
+    "file": "fig_23.png",
+    "caption": "Ⅴ-05. 데이터 전송 · p.5",
+    "section": "s6",
+    "page": 5,
+    "source": "Ⅴ-05. 데이터 전송.pdf"
+  },
+  {
+    "id": "fig_24",
+    "file": "fig_24.png",
+    "caption": "여러 줄의 통신선을 이용하여 하나의 문자나 숫자를 이루는",
+    "section": "s6",
+    "page": 6,
+    "source": "Ⅴ-05. 데이터 전송.pdf"
+  },
+  {
+    "id": "fig_25",
+    "file": "fig_25.png",
+    "caption": "핸드셰이킹 전송",
+    "section": "s6",
+    "page": 3,
+    "source": "Ⅴ-05. 데이터 전송.pdf"
+  },
+  {
+    "id": "fig_26",
+    "file": "fig_26.png",
+    "caption": "인터페이스의종류",
+    "section": "s6",
+    "page": 5,
+    "source": "Ⅴ-04. 인터페이스.pdf"
+  },
+  {
+    "id": "fig_27",
+    "file": "fig_27.png",
+    "caption": "비동기 직렬 전송",
+    "section": "s6",
+    "page": 4,
+    "source": "Ⅴ-05. 데이터 전송.pdf"
+  }
+]

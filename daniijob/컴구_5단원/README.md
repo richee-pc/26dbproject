@@ -31,5 +31,8 @@ python3 daniijob/scripts/extract_cs5_figures.py
 
 ## 결과
 
-- `daniijob/assets/images/cs5/fig_XX.png`
-- `daniijob/assets/cs_5.html` 각 섹션에 교과서 그림 삽입
+- `daniijob/assets/images/cs5/fig_XX.png` — 슬라이드 배경 제외, 핵심 도면만 추출
+- `daniijob/assets/images/cs5/manifest.json` — 섹션·캡션 목록
+- `daniijob/assets/cs_5.html` — §1~§6 각각 최대 5장, **클릭하면 크게 보기** 지원
+
+PDF를 교체한 뒤 위 명령을 다시 실행하면 그림이 갱신됩니다.
