@@ -20,7 +20,7 @@ ASSETS = ROOT / "assets"
 
 DEFAULT_GOOGLE_SUBMIT_URL = (
     "https://script.google.com/macros/s/"
-    "AKfycbzCS5Hdod0HNkDC4UWLN9glCu2FlvndpfQm-c94ozfWGgaiIYy2wrfSW1UGJCJJfMRufQ/exec"
+    "AKfycbzCgD1tEXUKGgELgIs_88FCY4JR6GixyC2URkn_5W0WwOvmhl9E3wTk6FuOjxkMrbqj3g/exec"
 )
 
 PAGES = {
