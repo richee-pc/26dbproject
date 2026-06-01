@@ -1141,6 +1141,126 @@
       font-size: 0.8rem;
       font-family: Consolas, Monaco, monospace;
     }
+    .guide-panel-inner { background: #fffbeb; }
+    .guide-toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+    .guide-toc a {
+      display: block;
+      padding: 0.75rem 1rem;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .guide-toc a:hover {
+      border-color: var(--sky-light);
+      transform: translateY(-2px);
+      color: var(--sky-dark);
+    }
+    .guide-toc a span { display: block; font-size: 0.75rem; font-weight: 400; color: var(--text-muted); margin-top: 0.25rem; }
+    .guide-step-list { counter-reset: guide-step; list-style: none; margin: 1rem 0; padding: 0; }
+    .guide-step-list > li {
+      counter-increment: guide-step;
+      position: relative;
+      padding: 1rem 1rem 1rem 3.25rem;
+      margin-bottom: 0.85rem;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+    .guide-step-list > li::before {
+      content: counter(guide-step);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: var(--sky-dark);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .guide-step-list > li strong { color: var(--primary-dark); }
+    .guide-section-map {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin: 1rem 0;
+    }
+    .guide-section-map th,
+    .guide-section-map td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      vertical-align: top;
+      text-align: left;
+    }
+    .guide-section-map th { background: #e0f2fe; color: var(--sky-dark); }
+    .guide-section-map tr:nth-child(even) td { background: #f0fdf9; }
+    .guide-faq { margin-top: 1rem; }
+    .guide-faq details {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.6rem;
+      padding: 0.75rem 1rem;
+    }
+    .guide-faq summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+    }
+    .guide-faq details p {
+      margin-top: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .guide-mermaid-wrap {
+      background: #fff;
+      border: 2px solid var(--border-sky);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1rem;
+      margin: 1.25rem 0;
+      overflow-x: auto;
+    }
+    .guide-session-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .guide-session-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+    }
+    .guide-session-card h4 {
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+      color: var(--sky-dark);
+    }
+    .guide-session-card ul {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-left: 1.1rem;
+      margin: 0;
+    }
+    .guide-session-card li { margin-bottom: 0.3rem; }
     @media (max-width: 600px) {
       .hero { padding: 3rem 1rem 4rem; }
       section { padding: 3rem 0; }
@@ -1154,7 +1274,7 @@
   <div class="hero-content">
     <span class="hero-badge">2026학년도 · 3학년 1학기 · 정보(자료구조)</span>
     <h1>자료구조 구현<br>팀 프로젝트 안내</h1>
-    <p>4차시 동안 팀과 함께 실생활 문제를 자료구조로 해결하고, 구현과 발표까지 완성해 보세요. AI는 여러분의 학습 파트너예요!</p>
+    <p>4차시 동안 팀과 함께 실생활 문제를 자료구조로 해결하고, 구현과 발표까지 완성해 보세요. AI는 여러분의 학습 파트너예요! 처음이면 <a href="#guide" data-panel="guide" style="color:#fff;font-weight:700;text-decoration:underline;">사용 설명서</a>부터 읽어 보세요.</p>
     <div class="hero-tags">
       <span class="hero-tag">모둠 수행평가</span>
       <span class="hero-tag">반영 비율 35%</span>
@@ -1168,6 +1288,7 @@
   <p class="nav-hint">메뉴를 누르면 펼쳐지고, 직접 접기 전까지 계속 열려 있어요 · 여러 섹션을 동시에 열 수 있어요</p>
   <ul>
     <li><a href="#overview" data-panel="overview">개요</a></li>
+    <li><a href="#guide" data-panel="guide">사용 설명서</a></li>
     <li><a href="#schedule" data-panel="schedule">4차시 로드맵</a></li>
     <li><a href="#rubric" data-panel="rubric">평가 기준</a></li>
     <li><a href="#genai" data-panel="genai">GenAI 가이드</a></li>
@@ -1227,6 +1348,249 @@
         </div>
       </div>
     </div>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide" class="accordion-panel alt">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-guide">
+    <div class="accordion-head">
+      <span class="section-label">Student Guide</span>
+      <h2>헬프데스크 사용 설명서</h2>
+      <p class="accordion-teaser">이 페이지가 어떻게 돌아가는지 · 4차시 흐름 · 팀 공유까지 한눈에</p>
+    </div>
+    <span class="accordion-icon" aria-hidden="true">▼</span>
+  </button>
+  <div class="accordion-body" id="body-guide" role="region" aria-label="사용 설명서">
+    <div class="accordion-body-inner guide-panel-inner">
+  <div class="container">
+
+    <div class="card">
+      <h3 style="font-size:1.1rem;color:var(--primary-dark);margin-bottom:0.75rem;">📌 이 페이지는 뭔가요?</h3>
+      <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:1rem;">
+        <strong>자료구조 팀 프로젝트 헬프데스크</strong>는 수행평가를 진행할 때 쓰는 <em>올인원 안내·도구 페이지</em>예요.
+        평가 기준 확인, AI 활용법, 시뮬레이션, 팀원과 내용 공유, Canva 발표 초안 만들기, 선생님께 제출까지
+        <strong>한 곳에서</strong> 할 수 있도록 만들어졌어요. 별도 프로그램 설치 없이 웹 브라우저(크롬 등)만 있으면 됩니다.
+      </p>
+      <div class="highlight-box">
+        <p><strong>기억할 한 가지:</strong> AI·이 페이지가 만든 초안은 <strong>참고용</strong>이에요. 최종 발표·코드·보고서는 꼭 팀이 이해하고 직접 다듬어야 해요.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">🧭 메뉴(아코디언) 쓰는 법</h3>
+      <ol class="guide-step-list">
+        <li>위쪽 <strong>메뉴</strong>를 누르면 해당 항목이 <strong>펼쳐져요</strong>. 다시 누르면 접힙니다.</li>
+        <li>한 번에 <strong>여러 메뉴를 동시에 열 수</strong> 있어요. 시뮬레이션 랩과 팀 공유를 나란히 보면서 작업해도 됩니다.</li>
+        <li>본문 안의 파란 링크(예: 「시뮬레이션 랩」)를 누르면 그 메뉴가 자동으로 열리고 해당 위치로 이동해요.</li>
+        <li>입력한 내용은 <strong>같은 브라우저에 자동 저장</strong>돼요. 창을 닫았다가 다시 열어도 대부분 이어서 쓸 수 있습니다.</li>
+      </ol>
+      <nav class="guide-toc" aria-label="바로가기">
+        <a href="#simlab" data-panel="simlab">시뮬레이션 랩<span>주제 입력 · AI · 시뮬레이션</span></a>
+        <a href="#teamshare" data-panel="teamshare">팀 공유<span>차시별 팀원 글 모아 보기</span></a>
+        <a href="#present" data-panel="present">Canva 발표<span>슬라이드 초안</span></a>
+        <a href="#genai" data-panel="genai">GenAI 가이드<span>프롬프트 · 윤리</span></a>
+        <a href="#resources" data-panel="resources">링크·제출<span>폼 · Canva 링크</span></a>
+      </nav>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3 style="font-size:1.05rem;margin-bottom:0.75rem;">🔄 프로젝트 전체 흐름</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.5rem;">4차시 동안 이 페이지를 아래 순서로 활용하면 수행평가 준비가 수월해요.</p>
+      <div class="guide-mermaid-wrap">
+        <pre style="margin:0;font-family:Consolas,Monaco,monospace;font-size:0.8rem;line-height:1.55;color:var(--primary-dark);white-space:pre;">  ┌─────────────┐     ┌──────────────────┐     ┌─────────────┐
+  │ 1~2차시     │ ──▶ │ 시뮬레이션 랩     │ ──▶ │ 시뮬레이션   │
+  │ 주제·탐구   │     │ 입력 · AI 붙여넣기│     │ 추출·표시   │
+  └─────────────┘     └────────┬─────────┘     └──────┬──────┘
+                                 │                      │
+                    ┌────────────┼────────────┐         │
+                    ▼            ▼            ▼         ▼
+             ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+             │ 팀 공유  │ │ Canva    │ │ 선생님   │ │ (연동)   │
+             │ 차시별   │ │ 발표초안 │ │ 제출     │ │ 발표준비 │
+             └────┬─────┘ └────┬─────┘ └──────────┘ └──────────┘
+                  │            │
+                  └─────┬──────┘
+                        ▼
+                 ┌─────────────┐
+                 │ 4차시 팀 발표│
+                 └─────────────┘</pre>
+      </div>
+      <div class="present-flow" style="margin-top:0.5rem;">
+        <span>① 팀·주제 정하기</span>
+        <span class="arrow">→</span>
+        <span>② Gemini + 통합 프롬프트</span>
+        <span class="arrow">→</span>
+        <span>③ 시뮬레이션·발표 초안</span>
+        <span class="arrow">→</span>
+        <span>④ 팀 공유·구현</span>
+        <span class="arrow">→</span>
+        <span>⑤ 제출·발표</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3 style="font-size:1.05rem;margin-bottom:0.75rem;">📂 메뉴별로 무엇을 하나요?</h3>
+      <div class="table-wrap">
+        <table class="guide-section-map">
+          <thead>
+            <tr><th>메뉴</th><th>하는 일</th><th>언제 쓰나요?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>개요</strong></td>
+              <td>프로젝트 목표·평가 비중 안내</td>
+              <td>처음 시작할 때</td>
+            </tr>
+            <tr>
+              <td><strong>4차시 로드맵</strong></td>
+              <td>주차별 할 일 체크리스트</td>
+              <td>매 수업 시작·종료 시</td>
+            </tr>
+            <tr>
+              <td><strong>평가 기준</strong></td>
+              <td>만점 100점 · 영역별 채점 기준</td>
+              <td>무엇을 더 채울지 점검할 때</td>
+            </tr>
+            <tr>
+              <td><strong>GenAI 가이드</strong></td>
+              <td>통합 프롬프트, AI 윤리, 조사 폼 링크</td>
+              <td>Gemini에 질문하기 전·후</td>
+            </tr>
+            <tr>
+              <td><strong>시뮬레이션 랩</strong></td>
+              <td>팀 정보 입력, AI 답변 붙여넣기, 가상 데이터·연산 시뮬레이션, 선생님 제출</td>
+              <td>2~3차시, 핵심 작업 공간</td>
+            </tr>
+            <tr>
+              <td><strong>팀 공유</strong></td>
+              <td>차시별로 팀원 작업 올리기·보기·다른 기기와 맞추기</td>
+              <td>매 차시 끝, 팀원과 내용 맞출 때</td>
+            </tr>
+            <tr>
+              <td><strong>Canva 발표</strong></td>
+              <td>슬라이드 제목·불릿·발표 멘트 초안</td>
+              <td>3~4차시, 발표 준비</td>
+            </tr>
+            <tr>
+              <td><strong>링크·제출</strong></td>
+              <td>Canva 템플릿, AI 조사·동료평가 폼</td>
+              <td>폼 제출·발표 직전</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3 style="font-size:1.05rem;margin-bottom:0.75rem;">📅 차시마다 이 페이지에서 할 일</h3>
+      <div class="guide-session-grid">
+        <div class="guide-session-card">
+          <h4>1차시 · 탐구</h4>
+          <ul>
+            <li>시뮬레이션 랩에 팀 이름·주제·문제 적기</li>
+            <li>자료구조 3개 이상 선택</li>
+            <li>GenAI 통합 프롬프트 → Gemini</li>
+            <li>팀 공유에 「탐구 노트」올리기</li>
+          </ul>
+        </div>
+        <div class="guide-session-card">
+          <h4>2차시 · 설계·구현(1)</h4>
+          <ul>
+            <li>AI 답변 붙여넣기 → 시뮬레이션 추출</li>
+            <li>가상 데이터·연산 단계 확인</li>
+            <li>구현 담당 글을 팀 공유에 올리기</li>
+            <li>팀원 글 읽고 역할 맞추기</li>
+          </ul>
+        </div>
+        <div class="guide-session-card">
+          <h4>3차시 · 완성·보고</h4>
+          <ul>
+            <li>「발표 초안까지 생성」 실행</li>
+            <li>Canva용 슬라이드 복사·편집</li>
+            <li>선생님께 제출하기 (권장)</li>
+            <li>AI 활용 조사 폼 작성</li>
+          </ul>
+        </div>
+        <div class="guide-session-card">
+          <h4>4차시 · 발표</h4>
+          <ul>
+            <li>Canva에서 디자인·멘트 연습</li>
+            <li>팀 공유에서 전 차시 요약 확인</li>
+            <li>발표 후 동료평가 폼</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;border-color:var(--border-sky);">
+      <h3 style="font-size:1.05rem;color:var(--primary-dark);margin-bottom:0.75rem;">🧪 시뮬레이션 랩 — 단계별 사용법</h3>
+      <ol class="guide-step-list">
+        <li><strong>1단계 · 프로젝트 정보 입력</strong><br>팀 이름, 주제, 실생활 문제, 데이터, 자료구조(탭해서 3개 이상)를 채워요. 팀 이름은 팀 공유와 맞춰야 해요.</li>
+        <li><strong>통합 프롬프트 갱신</strong><br>GenAI 메뉴 또는 랩 안의 버튼으로 프롬프트를 만든 뒤 복사해 <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>에 붙여넣어요.</li>
+        <li><strong>2단계 · AI 응답 붙여넣기</strong><br>Gemini가 준 답변 전체를 큰 칸에 붙여넣어요. <code>VIRTUAL_ROW</code>, <code>SIM_STEP</code> 같은 형식이 있으면 더 정확히 추출됩니다.</li>
+        <li><strong>시뮬레이션 추출·표시</strong><br>① 가상 데이터 표 → ② 자료구조 설명 → ③ ASCII 도식 → ④ 연산 단계 순으로 화면에 나타나요.</li>
+        <li><strong>발표 초안까지 생성</strong><br>위와 같고, 추가로 Canva 발표 메뉴에 슬라이드 초안이 자동 생성돼요.</li>
+        <li><strong>단계 재생</strong><br>발표 연습처럼 한 단계씩 천천히 보여 주는 기능이에요.</li>
+        <li><strong>선생님께 제출하기</strong><br>팀·주제·입력·시뮬·발표 내용이 Google 시트·Drive에 저장돼요. 시뮬레이션 추출 후 제출을 권장해요.</li>
+      </ol>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;border-color:var(--lime-light);">
+      <h3 style="font-size:1.05rem;color:var(--primary-dark);margin-bottom:0.75rem;">👥 팀 공유 보드 — 어떻게 작동하나요?</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
+        4차시 동안 팀원이 각자 쓴 내용을 <strong>한곳에 모아 보는 게시판</strong>이에요. 카카오톡 대신 이 페이지에 정리해 두면 발표 전에 빠짐없이 확인할 수 있어요.
+      </p>
+      <ol class="guide-step-list">
+        <li><strong>팀 이름 통일</strong> — 시뮬레이션 랩의 「팀 이름」과 똑같이 써야 같은 팀 글만 모여요. (띄어쓰기만 다르면 다른 팀으로 인식될 수 있어요.)</li>
+        <li><strong>현재 입력 불러오기</strong> — 주제·문제·AI 답변 등이 공유 칸에 자동으로 채워져요. 팀원이 읽기 쉽게 일부만 수정한 뒤 올리면 됩니다.</li>
+        <li><strong>팀에 올리기</strong> — 이름, 차시(1~4), 유형(탐구·구현 등)을 고르고 올리면 <strong>이 컴퓨터 브라우저</strong>에 저장돼요.</li>
+        <li><strong>차시 탭으로 보기</strong> — 「1차시」「2차시」… 필터로 전 차시 기록만 골라 볼 수 있어요.</li>
+        <li><strong>다른 기기·팀원 PC와 맞추기</strong> — 브라우저마다 저장 위치가 달라요. 한 명이 <strong>팀 보드보내기</strong> → 긴 코드 복사 → 카톡/클래스룸 공유 → 다른 팀원이 <strong>가져오기</strong>를 누르면 글이 합쳐져요.</li>
+      </ol>
+      <div class="notice-box" style="margin-top:1rem;">
+        <strong>왜 보내기/가져오기가 필요한가요?</strong> 학교 PC, 내 노트북, 태블릿은 서로 다른 「저장 상자」를 씁니다. 그래서 온라인으로 코드를 한 번 주고받아야 전원이 같은 팀 글을 볼 수 있어요.
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3 style="font-size:1.05rem;margin-bottom:0.75rem;">🎤 Canva 발표 · 외부 폼</h3>
+      <ul class="checklist" style="margin-top:0.5rem;">
+        <li>시뮬레이션 결과가 슬라이드 문장·발표 멘트로 바뀌어 Canva 메뉴에 쌓여요.</li>
+        <li><strong>전체 슬라이드 Canva용 복사</strong> → Canva 템플릿에 슬라이드마다 붙여넣기 → 팀이 디자인·문장 검토.</li>
+        <li><strong>AI 활용 조사 폼</strong>은 프로젝트 진행 중, <strong>동료평가</strong>는 발표 후에 작성해요. (링크·제출 메뉴)</li>
+      </ul>
+    </div>
+
+    <div class="card guide-faq" style="margin-top:1.5rem;">
+      <h3 style="font-size:1.05rem;margin-bottom:0.75rem;">❓ 자주 묻는 질문</h3>
+      <details>
+        <summary>입력한 내용이 사라졌어요.</summary>
+        <p>다른 브라우저·시크릿 모드·다른 PC를 쓰면 자동 저장이 이어지지 않을 수 있어요. 같은 기기·같은 브라우저로 다시 열거나, 팀 공유에 올려 둔 글·보내기 코드로 복구해 보세요.</p>
+      </details>
+      <details>
+        <summary>AI 답변 형식이 없어도 되나요?</summary>
+        <p>네. 형식이 없으면 입력한 주제를 바탕으로 가상 데이터·시뮬레이션을 <strong>예시로</strong> 만들어 줘요. 다만 Gemini에 통합 프롬프트 형식을 지키게 하면 더 풍부한 결과가 나옵니다.</p>
+      </details>
+      <details>
+        <summary>팀원 글이 안 보여요.</summary>
+        <p>① 팀 이름이 완전히 같은지 확인 ② 같은 브라우저인지 확인 ③ 다른 기기면 상대방이 보낸 코드로 가져오기 했는지 확인해 주세요.</p>
+      </details>
+      <details>
+        <summary>선생님께 제출이 안 돼요.</summary>
+        <p>팀 이름·주제를 채웠는지, 학교 네트워크에서 차단되지 않았는지 확인해요. 오류가 반복되면 담당 선생님께 Apps Script 연결 상태를 문의하세요.</p>
+      </details>
+      <details>
+        <summary>AI가 만든 코드를 그대로 제출해도 되나요?</summary>
+        <p>안 돼요. AI는 힌트·초안용이에요. 직접 실행·수정하고, 발표에서 왜 그 자료구조인지 설명할 수 있어야 만점에 가까워요. GenAI 가이드의 윤리 항목을 꼭 읽어 주세요.</p>
+      </details>
+    </div>
+
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-top:1.5rem;text-align:center;">
+      막히면 담당 선생님께 질문하고, 팀원과 <a href="#teamshare" data-panel="teamshare">팀 공유</a>로 먼저 서로의 진행 상황을 맞춰 보세요.
+    </p>
+
   </div>
     </div>
   </div>
