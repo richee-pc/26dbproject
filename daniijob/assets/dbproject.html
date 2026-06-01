@@ -1098,6 +1098,17 @@
     .team-entry-badge.session-3 { background: #ecfeff; color: var(--primary-dark); }
     .team-entry-badge.session-4 { background: #d1fae5; color: var(--mint-dark); }
     .team-entry-meta { font-size: 0.78rem; color: var(--text-muted); margin-left: auto; }
+    .team-entry-badge.cloud-tag {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+    .team-cloud-status {
+      font-size: 0.85rem;
+      color: var(--sky-dark);
+      margin: 0.5rem 0 0.75rem;
+      min-height: 1.2em;
+    }
     .team-entry-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.45rem; }
     .team-entry-body {
       font-size: 0.86rem;
@@ -1540,17 +1551,18 @@
     <div class="card" style="margin-top:1.5rem;border-color:var(--lime-light);">
       <h3 style="font-size:1.05rem;color:var(--primary-dark);margin-bottom:0.75rem;">👥 팀 공유 보드 — 어떻게 작동하나요?</h3>
       <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
-        4차시 동안 팀원이 각자 쓴 내용을 <strong>한곳에 모아 보는 게시판</strong>이에요. 카카오톡 대신 이 페이지에 정리해 두면 발표 전에 빠짐없이 확인할 수 있어요.
+        4차시 동안 팀원이 올린 글과 <strong>선생님께 제출</strong>한 내용이 <strong>같은 구글 Drive</strong>에 쌓이고,
+        <strong>팀 이름만 같으면</strong> 다른 노트북에서도 <strong>팀 목록 새로고침</strong>으로 볼 수 있어요.
       </p>
       <ol class="guide-step-list">
-        <li><strong>팀 이름 통일</strong> — 시뮬레이션 랩의 「팀 이름」과 똑같이 써야 같은 팀 글만 모여요. (띄어쓰기만 다르면 다른 팀으로 인식될 수 있어요.)</li>
-        <li><strong>현재 입력 불러오기</strong> — 주제·문제·AI 답변 등이 공유 칸에 자동으로 채워져요. 팀원이 읽기 쉽게 일부만 수정한 뒤 올리면 됩니다.</li>
-        <li><strong>팀에 올리기</strong> — 이름, 차시(1~4), 유형(탐구·구현 등)을 고르고 올리면 <strong>이 컴퓨터 브라우저</strong>에 저장돼요.</li>
-        <li><strong>차시 탭으로 보기</strong> — 「1차시」「2차시」… 필터로 전 차시 기록만 골라 볼 수 있어요.</li>
-        <li><strong>다른 기기·팀원 PC와 맞추기</strong> — 브라우저마다 저장 위치가 달라요. 한 명이 <strong>팀 보드보내기</strong> → 긴 코드 복사 → 카톡/클래스룸 공유 → 다른 팀원이 <strong>가져오기</strong>를 누르면 글이 합쳐져요.</li>
+        <li><strong>팀 이름 통일</strong> — 시뮬레이션 랩의 「팀 이름」을 팀원 모두가 똑같이 써야 해요. (띄어쓰기·대소문자까지 맞추기)</li>
+        <li><strong>팀에 올리기 (Drive 저장)</strong> — 차시·이름·유형을 고르고 올리면 구글 Drive JSON으로 저장돼요.</li>
+        <li><strong>선생님께 제출</strong> — 전체 제출도 같은 팀 이름으로 저장되며, 팀 공유 목록에 「제출」로 함께 보여요.</li>
+        <li><strong>팀 목록 새로고침</strong> — 다른 PC·브라우저에서 팀원 글을 불러올 때 매번 눌러 주세요.</li>
+        <li><strong>차시 탭</strong> — 1~4차시별로 필터해 전 차시 아이디어를 확인해요.</li>
       </ol>
       <div class="notice-box" style="margin-top:1rem;">
-        <strong>왜 보내기/가져오기가 필요한가요?</strong> 학교 PC, 내 노트북, 태블릿은 서로 다른 「저장 상자」를 씁니다. 그래서 온라인으로 코드를 한 번 주고받아야 전원이 같은 팀 글을 볼 수 있어요.
+        <strong>새로고침이 안 되면?</strong> 담당 선생님께 저장소의 <code>scripts/google_submit/Code.gs</code> 를 Apps Script에 반영·재배포해 달라고 요청하세요. 그때까지는 「코드로 맞추기」를 쓸 수 있어요.
       </div>
     </div>
 
@@ -1575,7 +1587,7 @@
       </details>
       <details>
         <summary>팀원 글이 안 보여요.</summary>
-        <p>① 팀 이름이 완전히 같은지 확인 ② 같은 브라우저인지 확인 ③ 다른 기기면 상대방이 보낸 코드로 가져오기 했는지 확인해 주세요.</p>
+        <p>① 팀 이름이 완전히 같은지 ② 「팀 목록 새로고침」을 눌렀는지 ③ 팀원이 「팀에 올리기」 또는 「선생님께 제출」을 했는지 확인하세요. 그래도 안 되면 선생님 Apps Script 업데이트 또는 「코드로 맞추기」를 사용하세요.</p>
       </details>
       <details>
         <summary>선생님께 제출이 안 돼요.</summary>
@@ -2042,8 +2054,8 @@
     <div class="accordion-body-inner team-share-panel-inner">
   <div class="container">
     <div class="notice-box">
-      <strong>4차시 팀 협업:</strong> 각 차시가 끝날 때마다 자신이 맡은 내용을 <strong>「팀에 올리기」</strong>로 공유하면, 다른 팀원이 아래 목록에서 확인할 수 있어요.
-      다른 컴퓨터·태블릿과 맞추려면 <strong>「팀 보드보내기」</strong>한 뒤 카톡·클래스룸 등으로 보내고, 팀원이 <strong>「가져오기」</strong>를 누르면 됩니다.
+      <strong>4차시 팀 협업 (구글 Drive 연동):</strong> 「팀에 올리기」와 「선생님께 제출」은 같은 제출 시스템에 저장돼요.
+      <strong>팀 이름만 같으면</strong> 다른 노트북·브라우저에서도 아래 <strong>「팀 목록 새로고침」</strong>으로 팀원의 차시별 활동을 볼 수 있어요.
     </div>
 
     <div class="card">
@@ -2086,7 +2098,7 @@
       </div>
       <div class="sim-controls" style="margin-top:0.5rem;">
         <button type="button" class="btn btn-primary" onclick="loadCurrentWorkIntoShare()">현재 입력 불러오기</button>
-        <button type="button" class="btn btn-accent" onclick="postTeamShareEntry()">팀에 올리기</button>
+        <button type="button" class="btn btn-accent" onclick="postTeamShareEntry()">팀에 올리기 (Drive 저장)</button>
       </div>
       <p id="teamShareStatus" class="submit-status" aria-live="polite"></p>
     </div>
@@ -2095,7 +2107,14 @@
       <h3 style="font-size:1.05rem;margin-bottom:0.5rem;color:var(--primary-dark);">팀원이 올린 글 보기</h3>
       <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.25rem;">
         팀: <strong id="teamShareTeamLabel">—</strong> · <span id="teamShareCount">0건</span>
+        <span style="font-size:0.78rem;"> (구글 Drive + 이 브라우저)</span>
       </p>
+      <div class="team-sync-row" style="margin-bottom:0.5rem;">
+        <button type="button" class="btn btn-primary" id="btnRefreshTeamCloud" onclick="fetchTeamListFromGoogle(true)">팀 목록 새로고침</button>
+        <span style="font-size:0.8rem;color:var(--text-muted);">팀 이름 입력 후 누르면 Drive·시트에서 불러와요</span>
+      </div>
+      <p id="teamCloudStatus" class="team-cloud-status" aria-live="polite"></p>
+      <iframe name="googleTeamListFrame" id="googleTeamListFrame" title="팀 목록 조회" style="position:absolute;width:0;height:0;border:0;visibility:hidden" tabindex="-1"></iframe>
       <div class="team-session-tabs" id="teamSessionFilter" role="tablist">
         <button type="button" class="team-session-tab is-active" data-session="all">전체</button>
         <button type="button" class="team-session-tab" data-session="1">1차시</button>
@@ -2111,9 +2130,9 @@
     </div>
 
     <div class="card" style="margin-top:1.5rem;border-color:var(--border-sky);">
-      <h3 style="font-size:1rem;margin-bottom:0.5rem;">다른 기기와 맞추기</h3>
+      <h3 style="font-size:1rem;margin-bottom:0.5rem;">백업: 코드로 맞추기 (선택)</h3>
       <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.75rem;">
-        같은 팀이라도 브라우저마다 저장 위치가 달라요. 한 명이 보낸 코드를 팀 채팅에 올리고, 나머지가 가져오면 전 차시 기록을 합칠 수 있어요.
+        보통은 <strong>새로고침</strong>만으로 충분해요. 구글 연결이 안 될 때만 아래보내기/가져오기를 쓰세요.
       </p>
       <div class="team-sync-row">
         <button type="button" class="btn btn-primary" onclick="exportTeamBoard()">팀 보드보내기</button>
@@ -2248,7 +2267,10 @@
   var TEAM_BOARD_KEY = 'dbproject_team_board_v1';
   var DRAFT_SAVE_KEY = 'dbproject_draft_v1';
   var teamShareFilterSession = 'all';
+  var teamCloudEntries = [];
+  var teamCloudSyncOk = false;
   var _draftSaveTimer = null;
+  var _teamListWait = null;
 
   var DS_KNOWLEDGE = {
     '배열': {
@@ -2344,15 +2366,27 @@
     return s.slice(0, max) + '\n…(아래 ' + (s.length - max) + '자는 Drive JSON에만 전체 저장)';
   }
 
-  function collectSubmissionPayload() {
+  function collectSubmissionPayload(opts) {
+    opts = opts || {};
     var masterEl = document.getElementById('masterPrompt');
+    var shareMemberEl = document.getElementById('shareMemberName');
+    var shareSessionEl = document.getElementById('shareSession');
+    var shareCategoryEl = document.getElementById('shareCategory');
+    var shareTitleEl = document.getElementById('shareTitle');
+    var shareBodyEl = document.getElementById('shareBody');
     return {
       pageType: 'dbproject_helpdesk',
+      submitMode: opts.submitMode || 'full',
       teamName: document.getElementById('teamName').value.trim(),
       topicTitle: document.getElementById('topicTitle').value.trim(),
       problemDesc: document.getElementById('problemDesc').value.trim(),
       dataDesc: document.getElementById('dataDesc').value.trim(),
       dsList: getSelectedDS(),
+      memberName: opts.memberName || (shareMemberEl ? shareMemberEl.value.trim() : ''),
+      shareSession: opts.shareSession || (shareSessionEl ? shareSessionEl.value : ''),
+      shareCategory: opts.shareCategory || (shareCategoryEl ? shareCategoryEl.value : ''),
+      shareTitle: opts.shareTitle || (shareTitleEl ? shareTitleEl.value.trim() : ''),
+      shareBody: truncSubmitStr(opts.shareBody || (shareBodyEl ? shareBodyEl.value.trim() : ''), 20000),
       aiResponse: truncSubmitStr(document.getElementById('aiResponse').value.trim(), 15000),
       masterPrompt: truncSubmitStr(masterEl ? masterEl.innerText.trim() : '', 5000),
       scenarioData: scenarioData,
@@ -2366,13 +2400,15 @@
 
   var _submitWait = null;
 
-  function parseGoogleSubmitMessage(ev) {
+  function parseGooglePostMessage(ev) {
     var data = ev.data;
     if (!data) return null;
     if (typeof data === 'string') {
       try { data = JSON.parse(data); } catch (e) { return null; }
     }
-    if (data.type === 'googleSubmit' || typeof data.submitOk !== 'undefined') return data;
+    if (data.type === 'googleSubmit' || data.type === 'googleTeamList' || typeof data.submitOk !== 'undefined') {
+      return data;
+    }
     return null;
   }
 
@@ -2380,8 +2416,27 @@
     if (window._submitListenerInstalled) return;
     window._submitListenerInstalled = true;
     window.addEventListener('message', function (ev) {
-      var data = parseGoogleSubmitMessage(ev);
-      if (!data || typeof data.submitOk === 'undefined') return;
+      var data = parseGooglePostMessage(ev);
+      if (!data) return;
+
+      if (data.type === 'googleTeamList') {
+        if (_teamListWait) {
+          var tl = _teamListWait;
+          _teamListWait = null;
+          clearTimeout(tl.timer);
+          if (data.ok) {
+            teamCloudEntries = data.entries || [];
+            teamCloudSyncOk = true;
+            if (tl.onOk) tl.onOk(data);
+          } else if (tl.onFail) {
+            tl.onFail(data);
+          }
+        }
+        updateTeamShareView();
+        return;
+      }
+
+      if (typeof data.submitOk === 'undefined') return;
       if (!_submitWait) return;
       var cb = _submitWait;
       _submitWait = null;
@@ -2389,6 +2444,63 @@
       if (data.submitOk) cb.onOk(data);
       else cb.onFail(data);
     });
+  }
+
+  function fetchTeamListFromGoogle(showAlert) {
+    var statusEl = document.getElementById('teamCloudStatus');
+    var team = getCurrentTeamName();
+
+    if (!isSubmitUrlConfigured()) {
+      if (statusEl) statusEl.textContent = '제출 주소가 연결되지 않았어요.';
+      return;
+    }
+    if (!team) {
+      if (showAlert) alert('시뮬레이션 랩에서 팀 이름을 먼저 입력해 주세요.');
+      if (statusEl) statusEl.textContent = '';
+      return;
+    }
+    if (_teamListWait) return;
+
+    if (statusEl) statusEl.textContent = '구글 Drive·시트에서 팀 「' + team + '」 글을 불러오는 중…';
+
+    _teamListWait = {
+      timer: setTimeout(function () {
+        if (!_teamListWait) return;
+        _teamListWait = null;
+        if (statusEl) {
+          statusEl.textContent = '불러오기 응답이 없어요. 선생님 Apps Script에 listTeam 배포가 필요할 수 있어요. (scripts/google_submit/Code.gs)';
+          statusEl.style.color = '#b45309';
+        }
+        if (showAlert) {
+          alert('팀 목록을 가져오지 못했어요.\n① 팀 이름이 팀원과 같은지 확인\n② 담당 선생님께 Apps Script 업데이트·재배포 요청\n③ 아래 「코드로 맞추기」 사용');
+        }
+        updateTeamShareView();
+      }, 20000),
+      onOk: function () {
+        if (statusEl) {
+          statusEl.textContent = 'Drive에서 ' + (teamCloudEntries.length) + '건 불러옴 · ' + new Date().toLocaleTimeString('ko-KR');
+          statusEl.style.color = 'var(--mint-dark)';
+        }
+        if (showAlert && teamCloudEntries.length) {
+          alert('팀 「' + team + '」 글 ' + teamCloudEntries.length + '건을 불러왔어요!');
+        }
+      },
+      onFail: function (res) {
+        if (statusEl) {
+          statusEl.textContent = '불러오기 실패: ' + (res.error || '알 수 없음');
+          statusEl.style.color = '#b45309';
+        }
+      }
+    };
+
+    var iframe = document.getElementById('googleTeamListFrame');
+    if (!iframe) return;
+    var url = GOOGLE_SUBMIT_URL
+      + '?action=listTeam'
+      + '&pageType=' + encodeURIComponent('dbproject_helpdesk')
+      + '&teamName=' + encodeURIComponent(team)
+      + '&t=' + Date.now();
+    iframe.src = url;
   }
 
   function postPayloadToGoogle(payload, callbacks) {
@@ -2457,7 +2569,7 @@
     }
     if (statusEl) statusEl.textContent = '저장 요청을 보내는 중… (최대 45초)';
 
-    var payload = collectSubmissionPayload();
+    var payload = collectSubmissionPayload({ submitMode: 'full' });
     if (!postPayloadToGoogle(payload, {
       onOk: function () {
         if (btn) {
@@ -2468,10 +2580,11 @@
           }, 4000);
         }
         if (statusEl) {
-          statusEl.textContent = '제출 완료! 시트 「제출_통합」·Drive 확인';
+          statusEl.textContent = '제출 완료! 시트 「제출_통합」·Drive 확인 · 팀 공유에도 반영됨';
           statusEl.style.color = '#166534';
         }
-        alert('제출 완료!\n팀: ' + team + '\n주제: ' + topic + '\n\n시트 탭: 제출_통합');
+        fetchTeamListFromGoogle(false);
+        alert('제출 완료!\n팀: ' + team + '\n주제: ' + topic + '\n\n팀원은 「팀 공유」에서 새로고침하면 볼 수 있어요.');
       },
       onFail: function (res) {
         if (btn) {
@@ -3264,9 +3377,49 @@
       createdAt: new Date().toISOString()
     });
     saveTeamBoardStore(store);
-    if (status) status.textContent = '팀에 올렸어요! (' + new Date().toLocaleTimeString('ko-KR') + ')';
-    updateTeamShareView();
-    setTimeout(notifyFrameHeight, 120);
+
+    if (!isSubmitUrlConfigured()) {
+      if (status) status.textContent = '이 기기에만 저장됐어요. (제출 URL 미연결)';
+      updateTeamShareView();
+      return;
+    }
+
+    if (status) status.textContent = '구글 Drive에 저장 중…';
+    var payload = collectSubmissionPayload({
+      submitMode: 'team_share',
+      memberName: member,
+      shareSession: session,
+      shareCategory: category,
+      shareTitle: title,
+      shareBody: body
+    });
+
+    if (!postPayloadToGoogle(payload, {
+      onOk: function () {
+        if (status) {
+          status.textContent = '팀에 올렸어요! Drive 저장 완료 · 팀원은 「새로고침」 (' + new Date().toLocaleTimeString('ko-KR') + ')';
+          status.style.color = '#166534';
+        }
+        fetchTeamListFromGoogle(false);
+        setTimeout(notifyFrameHeight, 120);
+      },
+      onFail: function (res) {
+        if (status) {
+          status.textContent = 'Drive 저장 실패 — 이 브라우저에만 보관됨: ' + (res.error || '');
+          status.style.color = '#b45309';
+        }
+        updateTeamShareView();
+      },
+      onTimeout: function () {
+        if (status) {
+          status.textContent = 'Drive 응답 지연 — 저장은 됐을 수 있어요. 잠시 후 새로고침해 보세요.';
+          status.style.color = '#b45309';
+        }
+        fetchTeamListFromGoogle(false);
+      }
+    })) {
+      if (status) status.textContent = '';
+    }
   }
 
   function getTeamEntriesForCurrentTeam() {
@@ -3275,6 +3428,32 @@
     return loadTeamBoardStore().entries.filter(function (e) {
       return e.teamKey === key;
     });
+  }
+
+  function getMergedTeamEntries() {
+    var key = normalizeTeamKey(getCurrentTeamName());
+    if (!key) return [];
+    var byId = {};
+    (teamCloudEntries || []).forEach(function (e) {
+      if (normalizeTeamKey(e.teamName || e.teamKey) === key || e.teamKey === key) {
+        e.source = e.source || 'cloud';
+        byId[e.id || ('cloud_' + e.createdAt)] = e;
+      }
+    });
+    getTeamEntriesForCurrentTeam().forEach(function (e) {
+      var lid = 'local_' + e.id;
+      if (!byId[e.id] && !byId[lid]) {
+        e.source = 'local';
+        byId[lid] = e;
+      }
+    });
+    return Object.keys(byId).map(function (k) { return byId[k]; });
+  }
+
+  function formatSessionLabel(session) {
+    var s = String(session || '');
+    if (s === '·' || s === '0') return '제출';
+    return s + '차시';
   }
 
   function updateTeamShareView() {
@@ -3286,9 +3465,13 @@
     if (!list) return;
 
     if (label) label.textContent = team || '(팀 이름을 시뮬레이션 랩에 입력하세요)';
-    var entries = getTeamEntriesForCurrentTeam();
+    var entries = getMergedTeamEntries();
     if (teamShareFilterSession !== 'all') {
-      entries = entries.filter(function (e) { return String(e.session) === teamShareFilterSession; });
+      entries = entries.filter(function (e) {
+        var s = String(e.session);
+        if (teamShareFilterSession === '0') return s === '0' || s === '·';
+        return s === teamShareFilterSession;
+      });
     }
     entries.sort(function (a, b) {
       return new Date(b.createdAt) - new Date(a.createdAt);
@@ -3300,7 +3483,9 @@
     if (!team || !entries.length) {
       if (empty) empty.style.display = team ? 'block' : 'none';
       if (!team && empty) {
-        empty.innerHTML = '시뮬레이션 랩에서 <strong>팀 이름</strong>을 입력하면 팀원 글이 여기에 모여요.';
+        empty.innerHTML = '시뮬레이션 랩에서 <strong>팀 이름</strong>을 입력한 뒤 <strong>팀 목록 새로고침</strong>을 누르세요.';
+      } else if (team && empty) {
+        empty.innerHTML = '아직 글이 없어요.<br><span style="font-size:0.85rem;">팀원이 「팀에 올리기」 또는 「선생님께 제출」을 했는지 확인하고 <strong>새로고침</strong>을 눌러 보세요.</span>';
       }
       setTimeout(notifyFrameHeight, 80);
       return;
@@ -3310,12 +3495,17 @@
     entries.forEach(function (entry) {
       var card = document.createElement('article');
       card.className = 'team-entry-card';
-      var sessionClass = 'session-' + entry.session;
+      var sessionNum = String(entry.session);
+      var sessionClass = (sessionNum === '·' || sessionNum === '0') ? 'session-0' : ('session-' + sessionNum);
       var when = new Date(entry.createdAt).toLocaleString('ko-KR');
+      var sourceTag = entry.source === 'cloud'
+        ? '<span class="team-entry-badge cloud-tag">Drive</span>'
+        : '<span class="team-entry-badge">이 기기</span>';
       card.innerHTML =
         '<div class="team-entry-head">'
-        + '<span class="team-entry-badge ' + sessionClass + '">' + entry.session + '차시</span>'
+        + '<span class="team-entry-badge ' + sessionClass + '">' + formatSessionLabel(entry.session) + '</span>'
         + '<span class="team-entry-badge">' + escapeHtml(entry.category) + '</span>'
+        + sourceTag
         + '<strong>' + escapeHtml(entry.memberName) + '</strong>'
         + '<span class="team-entry-meta">' + escapeHtml(when) + '</span>'
         + '</div>'
@@ -3354,7 +3544,7 @@
       teamName: team,
       teamKey: normalizeTeamKey(team),
       exportedAt: new Date().toISOString(),
-      entries: getTeamEntriesForCurrentTeam()
+      entries: getMergedTeamEntries()
     };
     var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
     navigator.clipboard.writeText(encoded).then(function () {
@@ -3437,9 +3627,16 @@
     }
     var teamInput = document.getElementById('teamName');
     if (teamInput) {
+      var teamFetchTimer = null;
       teamInput.addEventListener('input', function () {
         updateTeamShareView();
         scheduleDraftSave();
+      });
+      teamInput.addEventListener('change', function () {
+        clearTimeout(teamFetchTimer);
+        teamFetchTimer = setTimeout(function () {
+          if (getCurrentTeamName()) fetchTeamListFromGoogle(false);
+        }, 600);
       });
     }
     ['shareMemberName', 'shareTitle', 'shareBody'].forEach(function (id) {
@@ -3459,6 +3656,9 @@
       });
     }
     updateTeamShareView();
+    if (getCurrentTeamName() && isSubmitUrlConfigured()) {
+      setTimeout(function () { fetchTeamListFromGoogle(false); }, 800);
+    }
   }
 
   function collectDraftSave() {
