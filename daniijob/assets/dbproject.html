@@ -1047,6 +1047,100 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .team-share-panel-inner { background: #f7fee7; }
+    .team-session-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .team-session-tab {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .team-session-tab.is-active {
+      background: var(--sky-dark);
+      border-color: var(--sky-dark);
+      color: #fff;
+    }
+    .team-entry-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+    .team-entry-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .team-entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+    .team-entry-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: var(--sky-dark);
+      border: 1px solid var(--border-sky);
+    }
+    .team-entry-badge.session-2 { background: #ecfccb; color: #365314; border-color: var(--lime-light); }
+    .team-entry-badge.session-3 { background: #ecfeff; color: var(--primary-dark); }
+    .team-entry-badge.session-4 { background: #d1fae5; color: var(--mint-dark); }
+    .team-entry-meta { font-size: 0.78rem; color: var(--text-muted); margin-left: auto; }
+    .team-entry-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.45rem; }
+    .team-entry-body {
+      font-size: 0.86rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #f0fdf9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      line-height: 1.65;
+    }
+    .team-entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+    .team-entry-actions .btn { font-size: 0.78rem; padding: 0.35rem 0.75rem; }
+    .team-empty {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      background: #fff;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+    .team-sync-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+    .team-import-area {
+      width: 100%;
+      min-height: 72px;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      font-family: Consolas, Monaco, monospace;
+    }
     @media (max-width: 600px) {
       .hero { padding: 3rem 1rem 4rem; }
       section { padding: 3rem 0; }
@@ -1078,6 +1172,7 @@
     <li><a href="#rubric" data-panel="rubric">평가 기준</a></li>
     <li><a href="#genai" data-panel="genai">GenAI 가이드</a></li>
     <li><a href="#simlab" data-panel="simlab">시뮬레이션 랩</a></li>
+    <li><a href="#teamshare" data-panel="teamshare">팀 공유</a></li>
     <li><a href="#present" data-panel="present">Canva 발표</a></li>
     <li><a href="#resources" data-panel="resources">링크·제출</a></li>
   </ul>
@@ -1178,7 +1273,7 @@
             <li>자료구조별 동작 순서도·의사코드 작성</li>
             <li>배열·연결 리스트·스택·큐·트리·그래프 중 핵심 구조 구현</li>
             <li>막히는 부분은 AI에게 <strong>힌트만</strong> 요청하며 스스로 해결</li>
-            <li>중간 실행 결과 캡처 및 팀 공유</li>
+            <li>중간 실행 결과 캡처 및 <a href="#teamshare" data-panel="teamshare">팀 공유 보드</a>에 올리기</li>
           </ul>
         </div>
         <div class="timeline-item">
@@ -1540,7 +1635,7 @@
 
       <div class="submit-teacher-card">
         <h3>📤 선생님께 제출하기</h3>
-        <p>팀 이름·주제·입력 내용·AI 답변·시뮬레이션·발표 슬라이드 초안이 선생님 Google 시트와 Drive에 저장돼요. 시뮬레이션을 추출한 뒤 제출하는 것을 권장해요.</p>
+        <p>팀 이름·주제·입력 내용·AI 답변·시뮬레이션·발표 슬라이드 초안이 선생님 Google 시트와 Drive에 저장돼요. 시뮬레이션을 추출한 뒤 제출하는 것을 권장해요. 팀원과 맞출 때는 <a href="#teamshare" data-panel="teamshare">팀 공유 보드</a>도 활용하세요.</p>
         <button type="button" class="btn-submit-teacher" id="btnSubmitTeacher" onclick="submitToTeacher()">선생님께 제출하기</button>
         <p class="submit-status" id="submitStatus" aria-live="polite"></p>
         <iframe name="googleSubmitFrame" id="googleSubmitFrame" title="제출 전송" style="position:absolute;width:0;height:0;border:0;visibility:hidden" tabindex="-1"></iframe>
@@ -1563,6 +1658,107 @@
           <h3 class="sim-phase-title"><span class="sim-phase-badge">4단계</span> 연산 시뮬레이션</h3>
           <div class="sim-steps" id="simSteps"></div>
         </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section id="teamshare" class="accordion-panel">
+  <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="body-teamshare">
+    <div class="accordion-head">
+      <span class="section-label">Team Share</span>
+      <h2>팀 공유 보드</h2>
+      <p class="accordion-teaser">전 차시·팀원이 작성한 탐구·구현·AI 내용을 모아 보고 공유해요</p>
+    </div>
+    <span class="accordion-icon" aria-hidden="true">▼</span>
+  </button>
+  <div class="accordion-body" id="body-teamshare" role="region" aria-label="팀 공유 보드">
+    <div class="accordion-body-inner team-share-panel-inner">
+  <div class="container">
+    <div class="notice-box">
+      <strong>4차시 팀 협업:</strong> 각 차시가 끝날 때마다 자신이 맡은 내용을 <strong>「팀에 올리기」</strong>로 공유하면, 다른 팀원이 아래 목록에서 확인할 수 있어요.
+      다른 컴퓨터·태블릿과 맞추려면 <strong>「팀 보드보내기」</strong>한 뒤 카톡·클래스룸 등으로 보내고, 팀원이 <strong>「가져오기」</strong>를 누르면 됩니다.
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1.05rem;margin-bottom:0.75rem;color:var(--primary-dark);">내 작업 올리기</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
+        시뮬레이션 랩의 <strong>팀 이름</strong>과 동일하게 맞춰 주세요. 「현재 입력 불러오기」로 주제·문제·AI 답변 등을 자동으로 채울 수 있어요.
+      </p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="shareMemberName">이름 (또는 역할)</label>
+          <input type="text" id="shareMemberName" placeholder="예: 홍길동 / 구현 담당">
+        </div>
+        <div class="form-group">
+          <label for="shareSession">차시</label>
+          <select id="shareSession">
+            <option value="1">1차시 · 주제 탐구</option>
+            <option value="2">2차시 · 설계·구현(1)</option>
+            <option value="3">3차시 · 구현 완료·보고서</option>
+            <option value="4">4차시 · 발표 준비</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="shareCategory">공유 유형</label>
+          <select id="shareCategory">
+            <option value="탐구 노트">탐구 노트</option>
+            <option value="설계·구현">설계·구현</option>
+            <option value="AI 답변·시뮬레이션">AI 답변·시뮬레이션</option>
+            <option value="발표·보고">발표·보고</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label for="shareTitle">제목 (한 줄 요약)</label>
+          <input type="text" id="shareTitle" placeholder="예: 1차시 탐구 — 급식 대기열 문제 정리">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label for="shareBody">공유할 내용</label>
+          <textarea id="shareBody" style="min-height:140px;" placeholder="팀원이 이해할 수 있도록 핵심만 정리해 주세요."></textarea>
+        </div>
+      </div>
+      <div class="sim-controls" style="margin-top:0.5rem;">
+        <button type="button" class="btn btn-primary" onclick="loadCurrentWorkIntoShare()">현재 입력 불러오기</button>
+        <button type="button" class="btn btn-accent" onclick="postTeamShareEntry()">팀에 올리기</button>
+      </div>
+      <p id="teamShareStatus" class="submit-status" aria-live="polite"></p>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3 style="font-size:1.05rem;margin-bottom:0.5rem;color:var(--primary-dark);">팀원이 올린 글 보기</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.25rem;">
+        팀: <strong id="teamShareTeamLabel">—</strong> · <span id="teamShareCount">0건</span>
+      </p>
+      <div class="team-session-tabs" id="teamSessionFilter" role="tablist">
+        <button type="button" class="team-session-tab is-active" data-session="all">전체</button>
+        <button type="button" class="team-session-tab" data-session="1">1차시</button>
+        <button type="button" class="team-session-tab" data-session="2">2차시</button>
+        <button type="button" class="team-session-tab" data-session="3">3차시</button>
+        <button type="button" class="team-session-tab" data-session="4">4차시</button>
+      </div>
+      <div class="team-entry-list" id="teamEntryList"></div>
+      <div class="team-empty" id="teamEntryEmpty" style="display:none;">
+        아직 이 팀에 올라온 글이 없어요.<br>
+        <span style="font-size:0.85rem;">첫 차시가 끝나면 「팀에 올리기」로 탐구·구현 내용을 공유해 보세요.</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;border-color:var(--border-sky);">
+      <h3 style="font-size:1rem;margin-bottom:0.5rem;">다른 기기와 맞추기</h3>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.75rem;">
+        같은 팀이라도 브라우저마다 저장 위치가 달라요. 한 명이 보낸 코드를 팀 채팅에 올리고, 나머지가 가져오면 전 차시 기록을 합칠 수 있어요.
+      </p>
+      <div class="team-sync-row">
+        <button type="button" class="btn btn-primary" onclick="exportTeamBoard()">팀 보드보내기</button>
+        <button type="button" class="btn btn-accent" onclick="importTeamBoard()">가져오기</button>
+        <button type="button" class="btn btn-light" style="background:#e2e8f0;color:#334155;" onclick="clearTeamBoardForTeam()">이 팀 글만 비우기</button>
+      </div>
+      <div class="form-group" style="margin-top:1rem;">
+        <label for="teamImportPaste">가져올 코드 붙여넣기 (선택)</label>
+        <textarea id="teamImportPaste" class="team-import-area" placeholder="보내기로 복사한 긴 문자열을 여기에 붙여넣은 뒤 「가져오기」를 누르세요."></textarea>
       </div>
     </div>
   </div>
@@ -1685,6 +1881,10 @@
   var CANVA_URL = 'https://canva.link/30fdrbjhp5ge904';
   /** 선생님: Apps Script 웹 앱 URL로 교체 (또는 Streamlit Secrets google_submit_url) */
   var GOOGLE_SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbzCS5Hdod0HNkDC4UWLN9glCu2FlvndpfQm-c94ozfWGgaiIYy2wrfSW1UGJCJJfMRufQ/exec';
+  var TEAM_BOARD_KEY = 'dbproject_team_board_v1';
+  var DRAFT_SAVE_KEY = 'dbproject_draft_v1';
+  var teamShareFilterSession = 'all';
+  var _draftSaveTimer = null;
 
   var DS_KNOWLEDGE = {
     '배열': {
@@ -2584,6 +2784,398 @@
     }
   }
 
+  function normalizeTeamKey(name) {
+    return (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function loadTeamBoardStore() {
+    try {
+      var raw = localStorage.getItem(TEAM_BOARD_KEY);
+      if (!raw) return { entries: [] };
+      var data = JSON.parse(raw);
+      if (!data.entries || !Array.isArray(data.entries)) return { entries: [] };
+      return data;
+    } catch (e) {
+      return { entries: [] };
+    }
+  }
+
+  function saveTeamBoardStore(store) {
+    try {
+      localStorage.setItem(TEAM_BOARD_KEY, JSON.stringify(store));
+    } catch (e) {
+      alert('저장 공간이 부족해요. 오래된 팀 글을 지우거나 AI 응답 길이를 줄여 주세요.');
+    }
+  }
+
+  function getCurrentTeamName() {
+    return (document.getElementById('teamName') || {}).value.trim();
+  }
+
+  function buildTeamWorkSnapshot() {
+    var ai = document.getElementById('aiResponse').value.trim();
+    return {
+      topicTitle: document.getElementById('topicTitle').value.trim(),
+      problemDesc: document.getElementById('problemDesc').value.trim(),
+      dataDesc: document.getElementById('dataDesc').value.trim(),
+      dsList: getSelectedDS(),
+      aiResponse: ai.length > 12000 ? ai.slice(0, 12000) + '\n…(이하 생략)' : ai,
+      scenarioSummary: scenarioData.summary || '',
+      simStepCount: simStepsData.length,
+      slideCount: presentationSlides.length
+    };
+  }
+
+  function formatSnapshotForShare(snap) {
+    var lines = [];
+    if (snap.topicTitle) lines.push('【주제】 ' + snap.topicTitle);
+    if (snap.problemDesc) lines.push('【문제】 ' + snap.problemDesc);
+    if (snap.dataDesc) lines.push('【데이터】 ' + snap.dataDesc);
+    if (snap.dsList && snap.dsList.length) lines.push('【자료구조】 ' + snap.dsList.join(', '));
+    if (snap.scenarioSummary) lines.push('【가상 상황】 ' + snap.scenarioSummary);
+    if (snap.simStepCount) lines.push('【시뮬레이션】 ' + snap.simStepCount + '단계 추출됨');
+    if (snap.slideCount) lines.push('【발표 초안】 ' + snap.slideCount + '장');
+    if (snap.aiResponse) {
+      lines.push('');
+      lines.push('--- AI 답변 / 메모 ---');
+      lines.push(snap.aiResponse);
+    }
+    return lines.join('\n');
+  }
+
+  function loadCurrentWorkIntoShare() {
+    var team = getCurrentTeamName();
+    if (!team) {
+      alert('시뮬레이션 랩에서 팀 이름을 먼저 입력해 주세요.');
+      if (window.openAccordionPanel) window.openAccordionPanel('simlab', true);
+      return;
+    }
+    var topic = document.getElementById('topicTitle').value.trim();
+    var session = document.getElementById('shareSession').value;
+    var titleEl = document.getElementById('shareTitle');
+    var bodyEl = document.getElementById('shareBody');
+    if (titleEl && !titleEl.value.trim()) {
+      titleEl.value = session + '차시 — ' + (topic || '팀 작업 공유');
+    }
+    if (bodyEl) bodyEl.value = formatSnapshotForShare(buildTeamWorkSnapshot());
+    var status = document.getElementById('teamShareStatus');
+    if (status) status.textContent = '현재 시뮬레이션 랩 입력을 불러왔어요. 필요한 부분만 수정한 뒤 「팀에 올리기」를 누르세요.';
+    updateTeamShareView();
+  }
+
+  function postTeamShareEntry() {
+    var team = getCurrentTeamName();
+    var member = (document.getElementById('shareMemberName') || {}).value.trim();
+    var title = (document.getElementById('shareTitle') || {}).value.trim();
+    var body = (document.getElementById('shareBody') || {}).value.trim();
+    var session = (document.getElementById('shareSession') || {}).value || '1';
+    var category = (document.getElementById('shareCategory') || {}).value || '기타';
+    var status = document.getElementById('teamShareStatus');
+
+    if (!team) {
+      alert('시뮬레이션 랩의 팀 이름을 입력해 주세요.');
+      if (window.openAccordionPanel) window.openAccordionPanel('simlab', true);
+      return;
+    }
+    if (!member) {
+      alert('이름(또는 역할)을 입력해 주세요.');
+      return;
+    }
+    if (!title || !body) {
+      alert('제목과 공유할 내용을 입력해 주세요. 「현재 입력 불러오기」로 채울 수 있어요.');
+      return;
+    }
+
+    var store = loadTeamBoardStore();
+    store.entries.push({
+      id: 'tb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+      teamKey: normalizeTeamKey(team),
+      teamName: team,
+      memberName: member,
+      session: session,
+      category: category,
+      title: title,
+      body: body,
+      snapshot: buildTeamWorkSnapshot(),
+      createdAt: new Date().toISOString()
+    });
+    saveTeamBoardStore(store);
+    if (status) status.textContent = '팀에 올렸어요! (' + new Date().toLocaleTimeString('ko-KR') + ')';
+    updateTeamShareView();
+    setTimeout(notifyFrameHeight, 120);
+  }
+
+  function getTeamEntriesForCurrentTeam() {
+    var key = normalizeTeamKey(getCurrentTeamName());
+    if (!key) return [];
+    return loadTeamBoardStore().entries.filter(function (e) {
+      return e.teamKey === key;
+    });
+  }
+
+  function updateTeamShareView() {
+    var team = getCurrentTeamName();
+    var label = document.getElementById('teamShareTeamLabel');
+    var countEl = document.getElementById('teamShareCount');
+    var list = document.getElementById('teamEntryList');
+    var empty = document.getElementById('teamEntryEmpty');
+    if (!list) return;
+
+    if (label) label.textContent = team || '(팀 이름을 시뮬레이션 랩에 입력하세요)';
+    var entries = getTeamEntriesForCurrentTeam();
+    if (teamShareFilterSession !== 'all') {
+      entries = entries.filter(function (e) { return String(e.session) === teamShareFilterSession; });
+    }
+    entries.sort(function (a, b) {
+      return new Date(b.createdAt) - new Date(a.createdAt);
+    });
+
+    if (countEl) countEl.textContent = entries.length + '건';
+    list.innerHTML = '';
+
+    if (!team || !entries.length) {
+      if (empty) empty.style.display = team ? 'block' : 'none';
+      if (!team && empty) {
+        empty.innerHTML = '시뮬레이션 랩에서 <strong>팀 이름</strong>을 입력하면 팀원 글이 여기에 모여요.';
+      }
+      setTimeout(notifyFrameHeight, 80);
+      return;
+    }
+    if (empty) empty.style.display = 'none';
+
+    entries.forEach(function (entry) {
+      var card = document.createElement('article');
+      card.className = 'team-entry-card';
+      var sessionClass = 'session-' + entry.session;
+      var when = new Date(entry.createdAt).toLocaleString('ko-KR');
+      card.innerHTML =
+        '<div class="team-entry-head">'
+        + '<span class="team-entry-badge ' + sessionClass + '">' + entry.session + '차시</span>'
+        + '<span class="team-entry-badge">' + escapeHtml(entry.category) + '</span>'
+        + '<strong>' + escapeHtml(entry.memberName) + '</strong>'
+        + '<span class="team-entry-meta">' + escapeHtml(when) + '</span>'
+        + '</div>'
+        + '<div class="team-entry-title">' + escapeHtml(entry.title) + '</div>'
+        + '<div class="team-entry-body" id="tb-body-' + entry.id + '"></div>'
+        + '<div class="team-entry-actions">'
+        + '<button type="button" class="btn btn-primary" data-copy-id="' + entry.id + '">전체 복사</button>'
+        + '<button type="button" class="btn btn-accent" data-view-id="' + entry.id + '">AI·시뮬 요약</button>'
+        + '</div>';
+      list.appendChild(card);
+      var bodyEl = document.getElementById('tb-body-' + entry.id);
+      if (bodyEl) bodyEl.textContent = entry.body;
+
+      card.querySelector('[data-copy-id]').addEventListener('click', function () {
+        navigator.clipboard.writeText(entry.body).then(function () {
+          alert(entry.memberName + '님의 「' + entry.title + '」 내용을 복사했어요.');
+        });
+      });
+      card.querySelector('[data-view-id]').addEventListener('click', function () {
+        var snap = entry.snapshot || {};
+        var msg = formatSnapshotForShare(snap);
+        alert(msg ? msg.substring(0, 3500) + (msg.length > 3500 ? '\n…' : '') : '저장된 요약이 없어요. 본문을 참고하세요.');
+      });
+    });
+    setTimeout(notifyFrameHeight, 120);
+  }
+
+  function exportTeamBoard() {
+    var team = getCurrentTeamName();
+    if (!team) {
+      alert('팀 이름을 입력한 뒤 보내기 해 주세요.');
+      return;
+    }
+    var payload = {
+      v: 1,
+      teamName: team,
+      teamKey: normalizeTeamKey(team),
+      exportedAt: new Date().toISOString(),
+      entries: getTeamEntriesForCurrentTeam()
+    };
+    var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    navigator.clipboard.writeText(encoded).then(function () {
+      var paste = document.getElementById('teamImportPaste');
+      if (paste) paste.value = encoded;
+      alert('팀 보드 코드가 복사됐어요!\n팀 채팅에 붙여넣고, 팀원이 「가져오기」를 누르면 전 차시 글이 합쳐져요.');
+    }).catch(function () {
+      var paste = document.getElementById('teamImportPaste');
+      if (paste) paste.value = encoded;
+      alert('복사에 실패했어요. 아래 「가져올 코드」 칸의 문자열을 직접 복사해 팀원에게 보내 주세요.');
+    });
+  }
+
+  function mergeTeamBoardImport(data) {
+    if (!data || !data.entries || !data.entries.length) {
+      alert('가져올 항목이 없어요.');
+      return 0;
+    }
+    var store = loadTeamBoardStore();
+    var existingIds = {};
+    store.entries.forEach(function (e) { existingIds[e.id] = true; });
+    var added = 0;
+    data.entries.forEach(function (entry) {
+      if (!entry.id || existingIds[entry.id]) return;
+      store.entries.push(entry);
+      existingIds[entry.id] = true;
+      added++;
+    });
+    saveTeamBoardStore(store);
+    return added;
+  }
+
+  function importTeamBoard() {
+    var raw = (document.getElementById('teamImportPaste') || {}).value.trim();
+    if (!raw) {
+      alert('보내기로 받은 코드를 「가져올 코드」 칸에 붙여넣어 주세요.');
+      return;
+    }
+    try {
+      var json = decodeURIComponent(escape(atob(raw)));
+      var data = JSON.parse(json);
+      var added = mergeTeamBoardImport(data);
+      if (data.teamName && !(document.getElementById('teamName').value.trim())) {
+        document.getElementById('teamName').value = data.teamName;
+      }
+      updateTeamShareView();
+      alert('가져오기 완료! 새로 합쳐진 글 ' + added + '건 · 팀: ' + (data.teamName || ''));
+      scheduleDraftSave();
+    } catch (e) {
+      alert('코드 형식이 맞지 않아요. 팀원이 보낸 문자열 전체를 다시 붙여넣어 주세요.');
+    }
+  }
+
+  function clearTeamBoardForTeam() {
+    var team = getCurrentTeamName();
+    if (!team) {
+      alert('팀 이름을 입력해 주세요.');
+      return;
+    }
+    if (!confirm('「' + team + '」 팀의 공유 글만 모두 삭제할까요?\n(다른 팀 글은 남아요)')) return;
+    var key = normalizeTeamKey(team);
+    var store = loadTeamBoardStore();
+    store.entries = store.entries.filter(function (e) { return e.teamKey !== key; });
+    saveTeamBoardStore(store);
+    updateTeamShareView();
+  }
+
+  function initTeamSharePanel() {
+    var filterRoot = document.getElementById('teamSessionFilter');
+    if (filterRoot) {
+      filterRoot.querySelectorAll('.team-session-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          teamShareFilterSession = btn.getAttribute('data-session') || 'all';
+          filterRoot.querySelectorAll('.team-session-tab').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          updateTeamShareView();
+        });
+      });
+    }
+    var teamInput = document.getElementById('teamName');
+    if (teamInput) {
+      teamInput.addEventListener('input', function () {
+        updateTeamShareView();
+        scheduleDraftSave();
+      });
+    }
+    ['shareMemberName', 'shareTitle', 'shareBody'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', scheduleDraftSave);
+    });
+    try {
+      var memberSaved = localStorage.getItem('dbproject_member_name');
+      if (memberSaved && document.getElementById('shareMemberName')) {
+        document.getElementById('shareMemberName').value = memberSaved;
+      }
+    } catch (e) {}
+    var memberEl = document.getElementById('shareMemberName');
+    if (memberEl) {
+      memberEl.addEventListener('change', function () {
+        try { localStorage.setItem('dbproject_member_name', memberEl.value.trim()); } catch (e) {}
+      });
+    }
+    updateTeamShareView();
+  }
+
+  function collectDraftSave() {
+    var dsChecked = {};
+    document.querySelectorAll('#dsChecks input').forEach(function (cb) {
+      dsChecked[cb.value] = cb.checked;
+    });
+    return {
+      v: 1,
+      ts: new Date().toISOString(),
+      teamName: document.getElementById('teamName').value,
+      topicTitle: document.getElementById('topicTitle').value,
+      problemDesc: document.getElementById('problemDesc').value,
+      dataDesc: document.getElementById('dataDesc').value,
+      aiResponse: document.getElementById('aiResponse').value,
+      dsChecked: dsChecked,
+      shareMemberName: (document.getElementById('shareMemberName') || {}).value || '',
+      shareSession: (document.getElementById('shareSession') || {}).value || '1',
+      shareCategory: (document.getElementById('shareCategory') || {}).value || '',
+      shareTitle: (document.getElementById('shareTitle') || {}).value || '',
+      shareBody: (document.getElementById('shareBody') || {}).value || ''
+    };
+  }
+
+  function applyDraftSave(s) {
+    if (!s || s.v < 1) return false;
+    if (s.teamName) document.getElementById('teamName').value = s.teamName;
+    if (s.topicTitle) document.getElementById('topicTitle').value = s.topicTitle;
+    if (s.problemDesc) document.getElementById('problemDesc').value = s.problemDesc;
+    if (s.dataDesc) document.getElementById('dataDesc').value = s.dataDesc;
+    if (s.aiResponse) document.getElementById('aiResponse').value = s.aiResponse;
+    if (s.dsChecked) {
+      document.querySelectorAll('#dsChecks input').forEach(function (cb) {
+        if (Object.prototype.hasOwnProperty.call(s.dsChecked, cb.value)) {
+          cb.checked = !!s.dsChecked[cb.value];
+        }
+      });
+      updateDsCount();
+    }
+    if (document.getElementById('shareMemberName') && s.shareMemberName) {
+      document.getElementById('shareMemberName').value = s.shareMemberName;
+    }
+    if (document.getElementById('shareSession') && s.shareSession) {
+      document.getElementById('shareSession').value = s.shareSession;
+    }
+    if (document.getElementById('shareCategory') && s.shareCategory) {
+      document.getElementById('shareCategory').value = s.shareCategory;
+    }
+    if (document.getElementById('shareTitle') && s.shareTitle) {
+      document.getElementById('shareTitle').value = s.shareTitle;
+    }
+    if (document.getElementById('shareBody') && s.shareBody) {
+      document.getElementById('shareBody').value = s.shareBody;
+    }
+    updateTeamShareView();
+    return true;
+  }
+
+  function scheduleDraftSave() {
+    clearTimeout(_draftSaveTimer);
+    _draftSaveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(DRAFT_SAVE_KEY, JSON.stringify(collectDraftSave()));
+      } catch (e) {}
+    }, 2000);
+  }
+
+  function initDraftAutoSave() {
+    ['teamName', 'topicTitle', 'problemDesc', 'dataDesc', 'aiResponse'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', scheduleDraftSave);
+    });
+    document.querySelectorAll('#dsChecks input').forEach(function (cb) {
+      cb.addEventListener('change', scheduleDraftSave);
+    });
+    try {
+      var raw = localStorage.getItem(DRAFT_SAVE_KEY);
+      if (raw) applyDraftSave(JSON.parse(raw));
+    } catch (e) {}
+  }
+
   function initAccordion() {
     var panels = document.querySelectorAll('.accordion-panel');
     var navLinks = document.querySelectorAll('nav a[data-panel]');
@@ -2683,9 +3275,14 @@
     buildMasterPrompt();
     initAccordion();
     patchAccordionResize();
+    initDraftAutoSave();
+    initTeamSharePanel();
     updateDsCount();
     document.querySelectorAll('#dsChecks input').forEach(function (cb) {
-      cb.addEventListener('change', updateDsCount);
+      cb.addEventListener('change', function () {
+        updateDsCount();
+        scheduleDraftSave();
+      });
     });
     notifyFrameHeight();
     setTimeout(notifyFrameHeight, 300);
