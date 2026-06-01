@@ -245,6 +245,7 @@ function htmlPostMessage_(msg) {
   var json = JSON.stringify(msg);
   var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body><script>'
     + 'try{parent.postMessage(' + json + ',"*");}catch(e){}'
+    + 'try{top.postMessage(' + json + ',"*");}catch(e){}'
     + '<\/script></body></html>';
   return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
