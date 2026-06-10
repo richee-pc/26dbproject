@@ -113,6 +113,73 @@ def run_simulated(seed=SIMULATION_SEED):
     return rows, dist
 
 
+ACHIEVEMENT_THRESHOLDS = {'A': 90.0, 'B': 80.0, 'C': 70.0, 'D': 60.0}
+TARGET_DIST = {'A': 3, 'B': 5, 'C': 5, 'D': 4, 'E': 1}
+
+
+def compute_split_scores(rows):
+    """2차 정기고사·학기말 분할점수 산출."""
+    n = len(rows)
+    by_e2 = sorted(rows, key=lambda x: -x[2])
+    order = [lv for lv, cnt in TARGET_DIST.items() for _ in range(cnt)]
+
+    exam_rank = []
+    for i, r in enumerate(by_e2):
+        exam_rank.append((*r, order[i]))
+
+    exam_mins = {}
+    for r in exam_rank:
+        exam_mins.setdefault(r[5], []).append(r[2])
+
+    exam_splits = {lv: min(exam_mins[lv]) for lv in 'ABCDE'}
+
+    semester = {
+        'A': (90.0, None),
+        'B': (80.0, 90.0),
+        'C': (70.0, 80.0),
+        'D': (60.0, 70.0),
+        'E': (None, 60.0),
+    }
+
+    by_ach = {lv: [r for r in rows if r[4] == lv] for lv in 'ABCDE'}
+    exam_by_ach = {lv: [r[2] for r in by_ach[lv]] for lv in 'ABCDE'}
+
+    return {
+        'exam_rank': exam_rank,
+        'exam_splits': exam_splits,
+        'semester': semester,
+        'exam_by_ach': exam_by_ach,
+        'by_ach': by_ach,
+        'a_ratio': sum(1 for r in rows if r[4] == 'A') / n * 100,
+        'exam_avg': sum(r[2] for r in rows) / n,
+        'final_avg': sum(r[3] for r in rows) / n,
+    }
+
+
+def print_split_scores():
+    rows, dist = run_calibrated()
+    s = compute_split_scores(rows)
+    es = s['exam_splits']
+
+    print('=== 2차 정기고사 분할점수 (상대 분포 A3·B5·C5·D4·E1) ===')
+    print(f"A: {es['A']:.1f}점 이상")
+    print(f"B: {es['B']:.1f}점 이상 ~ {es['A']:.1f}점 미만")
+    print(f"C: {es['C']:.1f}점 이상 ~ {es['B']:.1f}점 미만")
+    print(f"D: {es['D']:.1f}점 이상 ~ {es['C']:.1f}점 미만")
+    print(f"E: {es['D']:.1f}점 미만")
+    print(f"2차 평균: {s['exam_avg']:.1f}점")
+
+    print('\n=== 학기말 분할점수 (5단계 절대 기준) ===')
+    print('A: 90.0점 이상')
+    print('B: 80.0점 이상 ~ 90.0점 미만')
+    print('C: 70.0점 이상 ~ 80.0점 미만')
+    print('D: 60.0점 이상 ~ 70.0점 미만')
+    print('E: 60.0점 미만')
+    print(f"학기말 평균: {s['final_avg']:.1f}점")
+    print(f"A 비율: {s['a_ratio']:.1f}% (상한 23.9%)")
+    print(f"성취도 분포: {dict(sorted(dist.items()))}")
+
+
 if __name__ == '__main__':
     rows, dist = run_calibrated()
     print('=== 학기말 성취도 예측 (목표 분포: A3·B5·C5·D4·E1) ===')
@@ -121,6 +188,9 @@ if __name__ == '__main__':
         print(f"{r[0]:8} {r[1]:6.1f} {r[2]:6.1f} {r[3]:6.1f} {r[4]:>4}")
     print(f"\n성취도 분포: {dict(sorted(dist.items()))}")
     print(f"A 비율: {dist['A']/len(rows)*100:.1f}%")
+
+    print()
+    print_split_scores()
 
     sim_rows, sim_dist = run_simulated()
     print('\n--- 확률 시뮬레이션 참고 (seed=%d) ---' % SIMULATION_SEED)
